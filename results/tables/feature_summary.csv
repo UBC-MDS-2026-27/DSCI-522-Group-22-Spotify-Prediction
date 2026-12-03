@@ -1,0 +1,11 @@
+Audio feature,Mean,SD,Min,Max
+danceability,0.653,0.146,0.0,0.983
+energy,0.698,0.184,0.0,1.0
+loudness,-6.827,3.046,-46.448,1.135
+speechiness,0.108,0.102,0.0,0.877
+acousticness,0.177,0.223,0.0,0.994
+instrumentalness,0.091,0.232,0.0,0.994
+liveness,0.191,0.156,0.0,0.996
+valence,0.51,0.234,0.0,0.99
+tempo,120.931,27.013,0.0,239.44
+duration (seconds),226.64,61.173,4.0,517.81
