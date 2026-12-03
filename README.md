@@ -74,17 +74,35 @@ Both commands should return a version response. This step is only to verify that
 
     Wait for the download to finish before moving to the next step.
 
-5.  Render the report inside the container
+5.  Run the analysis scripts inside the container
 
-    Make sure you are in the root directory of the repository when running the following command:
+    Make sure you are in the root directory of the repository, and run the following commands in order. Each script reads the files written by the one before it.
+
+    Download the raw data to `data/raw/`:
+
+    ``` bash
+    docker compose run --rm analysis-env uv run python scripts/download_data.py --url https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-01-21/spotify_songs.csv --write-to data/raw/spotify_songs.csv
+    ```
+
+    Clean the data, split it into training and test sets in `data/processed/`, and save the number of songs at each step to `results/tables/`:
+
+    ``` bash
+    docker compose run --rm analysis-env uv run python scripts/clean_and_split_data.py --raw-data data/raw/spotify_songs.csv --data-to data/processed --tables-to results/tables --seed 522
+    ```
+
+    To see what a script does and the arguments it takes, run it with `--help`.
+
+6.  Render the report inside the container
+
+    From the root directory of the repository, run:
 
     ``` bash
     docker compose run --rm analysis-env uv run quarto render analysis/spotify-genre-prediction.qmd
     ```
 
-    The rendering process will download the data, execute the analysis, and generate the rendered HTML report.
+    The report reads the data and results saved by the scripts in step 5, so make sure they have all finished first.
 
-6.  Access the rendered report
+7.  Access the rendered report
 
     After rendering finishes, locate the generated HTML report in the project directory. The expected report file is: `analysis/spotify-genre-prediction.html`
 
@@ -106,9 +124,9 @@ Both commands should return a version response. This step is only to verify that
     open analysis/spotify-genre-prediction.html
     ```
 
-7.  Container cleanup
+8.  Container cleanup
 
-    The `--rm` option in the rendering command automatically removes the temporary container after the rendering process finishes. You do not need to manually stop or remove it.
+    The `--rm` option in the commands above automatically removes the temporary container after each command finishes. You do not need to manually stop or remove it.
 
     If you started a persistent container separately using:
 
@@ -138,7 +156,7 @@ Both commands should return a version response. This step is only to verify that
   Solution : Make sure you are running the commands from the root directory of the cloned DSCI-522-Group-22-Spotify-Prediction repository. On Windows, use PowerShell or Git Bash. On macOS, use Terminal.
 
 - Problem : Report rendering fails\
-  Solution : Check the error message in the terminal. Make sure you are using the rendering command from step 5 exactly as written, including the report path, and that Docker is running.
+  Solution : Check the error message in the terminal. Make sure you are using the rendering command from step 6 exactly as written, including the report path, and that Docker is running.
 
 - Problem : Report HTML cannot be found after rendering\
   Solution : Check the rendering output in the terminal to confirm whether Quarto completed successfully. If the report was rendered successfully but the HTML file is missing from your local project directory, verify that the project directory is correctly mounted into the container.
