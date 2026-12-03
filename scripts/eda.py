@@ -1,12 +1,14 @@
-"""Generate exploratory data analysis tables for the Spotify training data.
+"""Generate exploratory tables and figures for the Spotify training data.
 
 Summarizes the training dataset, playlist genre distribution, and
-continuous audio features. Saves the results as CSV files.
+continuous audio features. Saves tables as CSV files and figures as PNG files.
 """
 
 from pathlib import Path
 
+import altair as alt
 import click
+import numpy as np
 import pandas as pd
 
 FEATURES = [
@@ -41,11 +43,18 @@ TARGET = "playlist_genre"
     required=True,
     help="Folder to save exploratory tables to (e.g. results/tables).",
 )
-def main(train_data, tables_to):
-    """Generate exploratory tables from TRAIN_DATA and save them to TABLES_TO."""
+@click.option(
+    "--figures-to",
+    type=click.Path(file_okay=False, path_type=Path),
+    required=True,
+    help="Folder to save exploratory figures to (e.g. results/figures).",
+)
+def main(train_data, tables_to, figures_to):
+    """Generate exploratory tables and figures from TRAIN_DATA."""
     train_df = pd.read_csv(train_data)
 
     tables_to.mkdir(parents=True, exist_ok=True)
+    figures_to.mkdir(parents=True, exist_ok=True)
 
     # Training data overview
     training_summary = pd.DataFrame(
@@ -114,6 +123,104 @@ def main(train_data, tables_to):
     click.echo("\nTable 2: Descriptive statistics of continuous audio features")
     click.echo(feature_summary.to_string(index=False))
 
+
+    # Figure 1
+    genre_chart = (
+        alt.Chart(genre_summary)
+        .mark_bar()
+        .encode(
+            x=alt.X("Playlist genre:N", sort="-y", title="Playlist genre"),
+            y=alt.Y("Number of songs:Q", title="Number of songs"),
+            tooltip=["Playlist genre:N", "Number of songs:Q"]
+        )
+        .properties(
+            width=600,
+            height=350,
+            title="Distribution of Playlist Genres"
+        )
+    )
+
+    genre_chart.save(str(figures_to / "genre_distribution.png"))
+
+    # Figure 2
+    alt.data_transformers.disable_max_rows()
+
+    energy_chart = (
+        alt.Chart(train_df[[TARGET, "energy"]])
+        .mark_boxplot()
+        .encode(
+            x=alt.X(
+                "playlist_genre:N",
+                title="Playlist genre",
+                sort=genre_summary["Playlist genre"].tolist()
+            ),
+            y=alt.Y(
+                "energy:Q",
+                title="Energy (0–1)",
+                scale=alt.Scale(domain=[0, 1])
+            )
+        )
+        .properties(
+            width=600,
+            height=350,
+            title="Energy Distribution by Playlist Genre"
+        )
+    )
+
+    energy_chart.save(str(figures_to / "energy_by_genre.png"))
+
+    # Figure 3
+    plot_data = audio_data.copy()
+
+    # Calculate distribution frequencies for each feature
+    histogram_rows = []
+
+    for feature in plot_data.columns:
+        values = plot_data[feature].dropna()
+        counts, edges = np.histogram(values, bins=25)
+
+        for i in range(len(counts)):
+            histogram_rows.append({
+                "feature": feature,
+                "bin_center": (edges[i] + edges[i + 1]) / 2,
+                "count": counts[i]
+            })
+
+    histogram_df = pd.DataFrame(histogram_rows)
+
+    # Create individual area plots with independent axes
+    charts = []
+
+    for feature in plot_data.columns:
+        feature_hist = histogram_df[
+            histogram_df["feature"] == feature
+        ]
+
+        chart = (
+            alt.Chart(feature_hist)
+            .mark_area(opacity=0.7)
+            .encode(
+                x=alt.X("bin_center:Q", title="Feature value"),
+                y=alt.Y("count:Q", title="Number of songs")
+            )
+            .properties(
+                width=250,
+                height=130,
+                title=feature
+            )
+        )
+
+        charts.append(chart)
+
+    # Arrange plots in 2 columns
+    rows = [
+        alt.hconcat(charts[i], charts[i + 1])
+        for i in range(0, len(charts), 2)
+    ]
+
+    feature_chart = alt.vconcat(*rows)
+
+    feature_chart.save(str(figures_to / "feature_distributions.png"))
 
 if __name__ == "__main__":
     main()
