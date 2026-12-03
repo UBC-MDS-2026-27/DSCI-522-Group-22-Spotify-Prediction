@@ -5,6 +5,7 @@ description = "Predicting Spotify song genres from audio features (DSCI 522 Grou
 requires-python = ">=3.13"
 dependencies = [
     "altair==6.3.0",
+    "click==8.5.1",
     "ipykernel==7.4.0",
     "jupyter==1.1.1",
     "matplotlib==3.11.2",
