@@ -1,0 +1,2 @@
+feature_subset,features,n_features,k,mean_cv_accuracy,std_cv_accuracy,test_accuracy,seed
+Top 8,"tempo, speechiness, danceability, duration_ms, energy, instrumentalness, acousticness, loudness",8,103,0.5036148108497678,0.011220218327175756,0.5056417489421721,522
