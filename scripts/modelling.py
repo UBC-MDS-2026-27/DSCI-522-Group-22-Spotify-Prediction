@@ -269,6 +269,41 @@ def main(train_input, test_input, output, seed):
     y_pred = final_model.predict(X_test[final_features])
     test_accuracy = accuracy_score(y_test, y_pred)
 
+    # Compare actual and predicted genre distributions.
+    genres = sorted(set(y_test.unique()).union(set(y_pred)))
+
+    distribution_df = pd.DataFrame({
+        "Actual": y_test.value_counts().reindex(genres, fill_value=0),
+        "Predicted": pd.Series(y_pred).value_counts().reindex(
+            genres, fill_value=0
+        ),
+    })
+
+    distribution_df.to_csv(
+        tables_dir / "genre_distribution.csv",
+        index_label="playlist_genre",
+    )
+
+    ax = distribution_df.plot(
+        kind="bar",
+        figsize=(8, 4),
+    )
+
+    ax.set_xlabel("Playlist Genre")
+    ax.set_ylabel("Number of Songs")
+    ax.set_title("Actual vs. Predicted Genre Distribution")
+    ax.tick_params(axis="x", rotation=45)
+    ax.legend(title="Distribution")
+
+    fig = ax.get_figure()
+    fig.tight_layout()
+    fig.savefig(
+        figures_dir / "actual_vs_predicted_genre_distribution.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
+    plt.close(fig)
+
     evaluation_results = pd.DataFrame(
         [
             {
