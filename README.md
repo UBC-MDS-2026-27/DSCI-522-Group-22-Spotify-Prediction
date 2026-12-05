@@ -90,6 +90,12 @@ Both commands should return a version response. This step is only to verify that
     docker compose run --rm analysis-env uv run python scripts/clean_and_split_data.py --raw-data data/raw/spotify_songs.csv --data-to data/processed --tables-to results/tables --seed 522
     ```
 
+    Fit the KNN model using the training data, tune hyperparameters through cross-validation, and evaluate the final model on the test data. Save the model, figures, and evaluation results to `results/`:
+
+    ``` bash
+    docker compose run --rm analysis-env uv run python scripts/fit_evaluate_model.py --train-input data/processed/train.csv --test-input data/processed/test.csv --output results --seed 522
+    ```
+
     To see what a script does and the arguments it takes, run it with `--help`.
 
 6.  Render the report inside the container
