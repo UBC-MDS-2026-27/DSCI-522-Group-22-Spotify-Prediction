@@ -95,6 +95,12 @@ Both commands should return a version response. This step is only to verify that
     docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv 
     ```
     
+    Generate exploratory tables and figures using the training data, and save them to `results/tables/` and `results/figures/`:
+
+    ``` bash
+    docker compose run --rm analysis-env uv run python scripts/eda.py --train-data data/processed/spotify_train.csv --tables-to results/tables --figures-to results/figures
+    ```
+
     To see what a script does and the arguments it takes, run it with `--help`.
 
 6.  Render the report inside the container
