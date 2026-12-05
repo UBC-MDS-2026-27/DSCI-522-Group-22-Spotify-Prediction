@@ -96,6 +96,12 @@ Both commands should return a version response. This step is only to verify that
     docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv`
     ```
 
+    Generate exploratory tables and figures using the training data, and save them to `results/tables/` and `results/figures/`:
+
+    ``` bash
+    docker compose run --rm analysis-env uv run python scripts/eda.py --train-data data/processed/spotify_train.csv --tables-to results/tables --figures-to results/figures
+    ```
+    
     Fit the KNN model using the training data, tune hyperparameters through cross-validation, and evaluate the final model on the test data. Save the model, figures, and evaluation results to `results/`:
 
     ``` bash
