@@ -193,7 +193,7 @@ def main(train_input, test_input, output, seed):
         X_train_scaled,
         y_train,
         discrete_features=DISCRETE_FEATURES,
-        random_state=seed,
+        random_state=42,
     )
 
     feature_ranking = (
