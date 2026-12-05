@@ -99,7 +99,7 @@ Both commands should return a version response. This step is only to verify that
     Fit the KNN model using the training data, tune hyperparameters through cross-validation, and evaluate the final model on the test data. Save the model, figures, and evaluation results to `results/`:
 
     ``` bash
-    docker compose run --rm analysis-env uv run python scripts/modelling.py --train-input data/processed/train.csv --test-input data/processed/test.csv --output results --seed 522
+    docker compose run --rm analysis-env uv run python scripts/modelling.py --train-input data/processed/spotify_train.csv --test-input data/processed/spotify_test.csv --output results --seed 522
     ```
 
     To see what a script does and the arguments it takes, run it with `--help`.
