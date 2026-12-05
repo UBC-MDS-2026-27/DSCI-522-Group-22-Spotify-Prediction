@@ -92,7 +92,7 @@ Both commands should return a version response. This step is only to verify that
 
     Check clean and training data passes all validation checks, run `\scripts\validate_data.py`:
     ``` bash
-    docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv 
+    docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv
     ```
     
     To see what a script does and the arguments it takes, run it with `--help`.
