@@ -123,7 +123,6 @@ def main(train_data, tables_to, figures_to):
     click.echo("\nTable 2: Descriptive statistics of continuous audio features")
     click.echo(feature_summary.to_string(index=False))
 
-
     # Figure 1
     genre_chart = (
         alt.Chart(genre_summary)
@@ -131,13 +130,9 @@ def main(train_data, tables_to, figures_to):
         .encode(
             x=alt.X("Playlist genre:N", sort="-y", title="Playlist genre"),
             y=alt.Y("Number of songs:Q", title="Number of songs"),
-            tooltip=["Playlist genre:N", "Number of songs:Q"]
+            tooltip=["Playlist genre:N", "Number of songs:Q"],
         )
-        .properties(
-            width=600,
-            height=350,
-            title="Distribution of Playlist Genres"
-        )
+        .properties(width=600, height=350, title="Distribution of Playlist Genres")
     )
 
     genre_chart.save(str(figures_to / "genre_distribution.png"))
@@ -152,18 +147,12 @@ def main(train_data, tables_to, figures_to):
             x=alt.X(
                 "playlist_genre:N",
                 title="Playlist genre",
-                sort=genre_summary["Playlist genre"].tolist()
+                sort=genre_summary["Playlist genre"].tolist(),
             ),
-            y=alt.Y(
-                "energy:Q",
-                title="Energy (0–1)",
-                scale=alt.Scale(domain=[0, 1])
-            )
+            y=alt.Y("energy:Q", title="Energy (0–1)", scale=alt.Scale(domain=[0, 1])),
         )
         .properties(
-            width=600,
-            height=350,
-            title="Energy Distribution by Playlist Genre"
+            width=600, height=350, title="Energy Distribution by Playlist Genre"
         )
     )
 
@@ -180,11 +169,13 @@ def main(train_data, tables_to, figures_to):
         counts, edges = np.histogram(values, bins=25)
 
         for i in range(len(counts)):
-            histogram_rows.append({
-                "feature": feature,
-                "bin_center": (edges[i] + edges[i + 1]) / 2,
-                "count": counts[i]
-            })
+            histogram_rows.append(
+                {
+                    "feature": feature,
+                    "bin_center": (edges[i] + edges[i + 1]) / 2,
+                    "count": counts[i],
+                }
+            )
 
     histogram_df = pd.DataFrame(histogram_rows)
 
@@ -192,35 +183,27 @@ def main(train_data, tables_to, figures_to):
     charts = []
 
     for feature in plot_data.columns:
-        feature_hist = histogram_df[
-            histogram_df["feature"] == feature
-        ]
+        feature_hist = histogram_df[histogram_df["feature"] == feature]
 
         chart = (
             alt.Chart(feature_hist)
             .mark_area(opacity=0.7)
             .encode(
                 x=alt.X("bin_center:Q", title="Feature value"),
-                y=alt.Y("count:Q", title="Number of songs")
+                y=alt.Y("count:Q", title="Number of songs"),
             )
-            .properties(
-                width=250,
-                height=130,
-                title=feature
-            )
+            .properties(width=250, height=130, title=feature)
         )
 
         charts.append(chart)
 
     # Arrange plots in 2 columns
-    rows = [
-        alt.hconcat(charts[i], charts[i + 1])
-        for i in range(0, len(charts), 2)
-    ]
+    rows = [alt.hconcat(charts[i], charts[i + 1]) for i in range(0, len(charts), 2)]
 
     feature_chart = alt.vconcat(*rows)
 
     feature_chart.save(str(figures_to / "feature_distributions.png"))
+
 
 if __name__ == "__main__":
     main()
