@@ -37,8 +37,7 @@ FEATURES = [
 ]
 
 DISCRETE_FEATURES = [
-    True if feature in {"key", "mode"} else False
-    for feature in FEATURES
+    True if feature in {"key", "mode"} else False for feature in FEATURES
 ]
 
 FEATURE_SUBSET_ORDER = ["Top 3", "Top 5", "Top 8", "All 12"]
@@ -123,10 +122,14 @@ def run_cross_validation(
                 }
             )
 
-    return pd.DataFrame(results).sort_values(
-        "mean_cv_accuracy",
-        ascending=False,
-    ).reset_index(drop=True)
+    return (
+        pd.DataFrame(results)
+        .sort_values(
+            "mean_cv_accuracy",
+            ascending=False,
+        )
+        .reset_index(drop=True)
+    )
 
 
 @click.command()
@@ -153,7 +156,7 @@ def run_cross_validation(
     type=int,
     default=522,
     show_default=True,
-    help="Random seed for Mutual Information and cross-validation.",
+    help="Random seed for the cross-validation folds.",
 )
 def main(train_input, test_input, output, seed):
     """Run feature selection, KNN tuning, final fitting, and test evaluation."""
@@ -272,12 +275,12 @@ def main(train_input, test_input, output, seed):
     # Compare actual and predicted genre distributions.
     genres = sorted(set(y_test.unique()).union(set(y_pred)))
 
-    distribution_df = pd.DataFrame({
-        "Actual": y_test.value_counts().reindex(genres, fill_value=0),
-        "Predicted": pd.Series(y_pred).value_counts().reindex(
-            genres, fill_value=0
-        ),
-    })
+    distribution_df = pd.DataFrame(
+        {
+            "Actual": y_test.value_counts().reindex(genres, fill_value=0),
+            "Predicted": pd.Series(y_pred).value_counts().reindex(genres, fill_value=0),
+        }
+    )
 
     distribution_df.to_csv(
         tables_dir / "genre_distribution.csv",
