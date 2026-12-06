@@ -15,15 +15,6 @@ execute:
 
 ```{python}
 import pandas as pd
-
-from sklearn.preprocessing import StandardScaler
-from sklearn.feature_selection import mutual_info_classif
-from sklearn.pipeline import make_pipeline
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.model_selection import StratifiedKFold, cross_val_score
-from sklearn.metrics import accuracy_score
-
-import matplotlib.pyplot as plt
 ```
 
 ## Summary
@@ -72,28 +63,6 @@ Before exploring the data or making any modelling decisions, we set aside 20% of
 
 ```{python}
 pd.read_csv("../results/tables/song_counts.csv")
-```
-
-```{python}
-# Used by the sections below until they read their own saved results.
-FEATURES = [
-    "danceability",
-    "energy",
-    "key",
-    "loudness",
-    "mode",
-    "speechiness",
-    "acousticness",
-    "instrumentalness",
-    "liveness",
-    "valence",
-    "tempo",
-    "duration_ms",
-]
-TARGET = "playlist_genre"
-
-train_df = pd.read_csv("../data/processed/spotify_train.csv")
-test_df = pd.read_csv("../data/processed/spotify_test.csv")
 ```
 
 ### Exploratory data analysis
