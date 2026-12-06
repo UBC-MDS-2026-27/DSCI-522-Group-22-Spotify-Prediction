@@ -90,10 +90,10 @@ Both commands should return a version response. This step is only to verify that
     docker compose run --rm analysis-env uv run python scripts/clean_and_split_data.py --raw-data data/raw/spotify_songs.csv --data-to data/processed --tables-to results/tables --seed 522
     ```
 
-    Check clean and training data passes all validation checks, run `\scripts\validate_data.py`:
+    Check that the cleaned and training data pass all validation checks:
 
     ``` bash
-    docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv`
+    docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv
     ```
 
     Generate exploratory tables and figures using the training data, and save them to `results/tables/` and `results/figures/`:
