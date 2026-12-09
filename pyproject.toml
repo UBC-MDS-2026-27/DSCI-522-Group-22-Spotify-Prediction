@@ -18,3 +18,8 @@ dependencies = [
     "scikit-learn==1.9.1",
     "vl-convert-python==1.9.0.post1",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]

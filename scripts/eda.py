@@ -4,12 +4,19 @@ Summarizes the training dataset, playlist genre distribution, and
 continuous audio features. Saves tables as CSV files and figures as PNG files.
 """
 
+import sys
 from pathlib import Path
 
 import altair as alt
 import click
 import numpy as np
 import pandas as pd
+
+# Allow imports from the project root when run as a script.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.summarize_genres import summarize_genres
 
 FEATURES = [
     "danceability",
@@ -75,16 +82,7 @@ def main(train_data, tables_to, figures_to):
     training_summary.to_csv(tables_to / "training_summary.csv", index=False)
 
     # Table 1: Distribution of playlist genres
-    genre_summary = (
-        train_df[TARGET]
-        .value_counts()
-        .rename_axis("Playlist genre")
-        .reset_index(name="Number of songs")
-    )
-
-    genre_summary["Percentage (%)"] = (
-        genre_summary["Number of songs"] / len(train_df) * 100
-    ).round(1)
+    genre_summary = summarize_genres(train_df, TARGET)
 
     genre_summary.to_csv(tables_to / "genre_summary.csv", index=False)
 
