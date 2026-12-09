@@ -158,6 +158,16 @@ Both commands should return a version response. This step is only to verify that
     docker compose down
     ```
 
+## Running unit tests
+
+Make sure Docker Desktop is running. From the root of the repository, run the following command to execute all unit tests inside the Docker container:
+
+``` bash
+docker compose run --rm analysis-env uv run --locked python -m pytest
+```
+
+The test results will be displayed in the terminal.
+
 ## Troubleshooting
 
 - Problem : Docker commands fail or Docker daemon is unavailable\
