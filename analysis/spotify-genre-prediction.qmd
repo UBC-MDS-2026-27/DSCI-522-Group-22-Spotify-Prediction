@@ -171,15 +171,15 @@ The Top 8 feature subset generally achieved the highest cross-validation accurac
 #| tbl-cap: Top 8 feature model fine-scale cross-validation scores across candidate k-values.
 fine_cv_scores_head = pd.read_csv("../results/tables/fine_cv_results.csv").head(1)
 top_k = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('k')].item()
-best_cv_mean = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('mean_cv_accuracy')].item()
-best_cv_sd = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('std_cv_accuracy')].item()
+best_cv_mean = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('mean_cv_accuracy')].item()*100
+best_cv_sd = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('std_cv_accuracy')].item()*100
 
 display(fine_cv_scores_head)
 ```
 
 ![k-NN Fine Cross-Validation Heatmap](../results/figures/knn_fine_cv_heatmap.png){#fig-fine-cv-heatmap}
 
-The fine-tuning results identified the Top 8 feature subset with _k_ = `{python} top_k` as the best configuration, achieving a mean 5-fold cross-validation accuracy of `{python} round(best_cv_mean,3)`% and a standard deviation of `{python} round(best_cv_sd,3)`%. The performance differences across neighboring values of _k_ were relatively small, indicating that accuracy remained stable within this range. We therefore selected this configuration for the final model evaluation on the held-out test set.
+The fine-tuning results identified the Top 8 feature subset with _k_ = `{python} top_k` as the best configuration, achieving a mean 5-fold cross-validation accuracy of `{python} round(best_cv_mean,2)`% and a standard deviation of `{python} round(best_cv_sd,2)`%. The performance differences across neighboring values of _k_ were relatively small, indicating that accuracy remained stable within this range. We therefore selected this configuration for the final model evaluation on the held-out test set.
 
 Using the selected Top 8 feature subset and (_k_ = `{python} top_k`), we fitted the final k-NN model on the full training set and evaluated it on the held-out test set. The model achieved a test accuracy of **`{python} round(test_accuracy_perc,2)`%**, correctly classifying approximately half of the songs. This indicates that the selected audio features provide some predictive information about playlist genre, but are not sufficient to reliably distinguish between all genres.
 
