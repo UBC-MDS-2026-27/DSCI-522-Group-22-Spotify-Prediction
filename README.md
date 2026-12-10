@@ -215,4 +215,4 @@ Please read our [contributing guidelines](CONTRIBUTING.md) and the [code of cond
 
 ## Use of generative AI
 
-Team members used generative AI tools to varying degrees. Typical uses included boilerplate code, troubleshooting and documentation tweaks. The research question, analysis decisions and interpretation of results are our own. Every commit, issue and pull request was created by a team member and all pull requests were reviewed by a human before merging.
+Team members used generative AI tools to varying degrees. Typical uses included boilerplate code, troubleshooting and documentation tweaks. For example, we used Claude and ChatGPT to set up the Docker container, debug the data validation checks and proofread the README. The research question, analysis decisions and interpretation of results are our own. Every commit, issue and pull request was created by a team member and all pull requests were reviewed by a human before merging.
