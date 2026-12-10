@@ -7,11 +7,18 @@ features. The cleaned data is then split into stratified training and test
 sets. Also saves a table with the number of songs at each step.
 """
 
+import sys
 from pathlib import Path
 
 import click
 import pandas as pd
 from sklearn.model_selection import train_test_split
+
+# Allow imports from the project root when run as a script.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.clean_songs import clean_songs
 
 FEATURES = [
     "danceability",
@@ -69,11 +76,11 @@ def main(raw_data, data_to, tables_to, test_size, seed):
     """Clean RAW_DATA, split it, and save the results to DATA_TO and TABLES_TO."""
     spotify_raw = pd.read_csv(raw_data)
 
-    spotify_clean = (
-        spotify_raw[ID_COLUMNS + [TARGET] + FEATURES]
-        .drop_duplicates(subset="track_id", keep="first")
-        .dropna(subset=[TARGET] + FEATURES)
-        .reset_index(drop=True)
+    spotify_clean = clean_songs(
+        spotify_raw,
+        keep_columns=ID_COLUMNS + [TARGET] + FEATURES,
+        id_column="track_id",
+        required_columns=[TARGET] + FEATURES,
     )
 
     train_df, test_df = train_test_split(
