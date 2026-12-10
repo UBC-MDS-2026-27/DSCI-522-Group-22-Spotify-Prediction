@@ -19,6 +19,12 @@ __pycache__/
 /.quarto/
 **/*.quarto_ipynb
 
+# Files made by `make all` (docs/ is kept for GitHub Pages)
+data/raw/*.csv
+data/processed/*.csv
+results/
+analysis/spotify-genre-prediction.html
+
 # Editors
 .vscode/
 .idea/
