@@ -16,16 +16,20 @@ execute:
 
 ```{python}
 import pandas as pd
+from IPython.display import display
 
 test_results = pd.read_csv("../results/tables/test_results.csv")
 test_accuracy = test_results["test_accuracy"].iloc[0].item()
 test_accuracy_perc = 100*test_accuracy
+
+song_counts = pd.read_csv("../results/tables/song_counts.csv")
+nsongs_after_cleaning = song_counts.loc[song_counts['Data set'] == 'Cleaned (one row per song)', 'Number of rows'].item()
 ```
 
 
 ## Summary
 
-In this report we ask whether a k-nearest neighbours (k-NN) classification model can use descriptive audio features such as energy, key, mode, and speechiness, amongst others, to accurately predict a genre of the song from one of the following six music genre categories: EDM, latin, pop, R&B, rap and rock. Our tuned k-NN model achieved a test accuracy of `{python} round(test_accuracy_perc,2)`%, indicating that the selected audio features alone are only moderately effective at separating the six genres. Performance was limited by substantial overlap in feature distributions across genres and by the inherently subjective nature of target genre classification labels. Including additional features and testing of alternative models may improve genre prediction.
+In this report we ask whether a k-nearest neighbours (k-NN) classification model can use descriptive audio features such as energy, key, mode, and speechiness, amongst others, to accurately predict a genre of the song from one of the following six music genre categories: EDM, latin, pop, R&B, rap and rock. To address this research question, we use a Spotify song dataset [@tidytuesday2020spotify] collected from the Spotify Web API using the spotifyr package [@thompson2024spotifyr], containing `{python} nsongs_after_cleaning` total unique songs, each with twelve numeric audio descriptive features. Our tuned k-NN model achieved a test accuracy of `{python} round(test_accuracy_perc,2)`%, indicating that the selected audio features alone are only moderately effective at separating the six genres. Performance was limited by substantial overlap in feature distributions across genres and by the inherently subjective nature of target genre classification labels. Including additional features and testing of alternative models may improve genre prediction.
 
 ## Introduction
 
@@ -33,7 +37,7 @@ Digital music collections have expanded rapidly in recent decades, and the recen
 
 Music information retrieval (MIR) is an active area of research, and music genre classification has been identified as a challenging task given the diversity of audio features and the subjective, dynamic definitions of unique genres [@ramirez2020machine]. Previous work on music genre classification has employed several machine learning algorithms, including Support Vector Machines (SVMs), k-Nearest-Neighbour (k-NN) classification algorithms, and has more recently involved advanced deep learning techniques [@narkhede2021; @ramirez2020machine]. Here, we investigate the effectiveness of a k-NN model and ask whether a k-NN model can predict a candidate genre for songs based on various song features. We selected a k-NN model based on its simplicity and interpretability for predicting the genre of future related songs.
 
-In our study, we use Spotify song data [@tidytuesday2020spotify] collected from the Spotify Web API using the spotifyr package [@thompson2024spotifyr]. This data set contains total 28,356 unique songs, each with twelve numeric audio descriptive features. These features include:
+In our study, we use Spotify song data [@tidytuesday2020spotify] collected from the Spotify Web API using the spotifyr package [@thompson2024spotifyr]. This data set contains total `{python} nsongs_after_cleaning` unique songs, each with twelve numeric audio descriptive features. These features include:
 
 1. danceability (scale of 0-1, based on a combination of musical elements); 
 2. energy (scale of 0-1, based on measure of intensity and activity); 
@@ -70,7 +74,6 @@ Before exploring the data or making any modelling decisions, we set aside 20% of
 ```{python} 
 #| label: tbl-song-counts
 #| tbl-cap: Song examples (rows) count by dataset.
-song_counts = pd.read_csv("../results/tables/song_counts.csv")
 display(song_counts.style.hide(axis="index"))
 ```
 
@@ -80,7 +83,6 @@ display(song_counts.style.hide(axis="index"))
 #### Summary of Training Data
 
 ```{python}
-from IPython.display import display
 
 training_summary = pd.read_csv("../results/tables/training_summary.csv")
 overview = training_summary.set_index("Metric")["Value"]
