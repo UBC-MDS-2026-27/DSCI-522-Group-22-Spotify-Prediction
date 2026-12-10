@@ -8,26 +8,32 @@ format:
     toc-depth: 2
     embed-resources: true
 jupyter: python3
+bibliography: references.bib 
 execute:
-  echo: true
+  echo: false
   warning: false
 ---
 
 ```{python}
 import pandas as pd
+
+test_results = pd.read_csv("../results/tables/test_results.csv")
+test_accuracy = test_results["test_accuracy"].iloc[0].item()
+test_accuracy_perc = 100*test_accuracy
 ```
+
 
 ## Summary
 
-In this report we ask whether a k-nearest neighbours (k-NN) classification model can use descriptive audio features such as energy, key, mode, and speechiness, amongst others, to accurately predict a genre of the song from one of the following six music genre categories: EDM, latin, pop, R&B, rap and rock. Our tuned k-NN model achieved a test accuracy of 50.56%, indicating that the selected audio features alone are only moderately effective at separating the six genres. Performance was limited by substantial overlap in feature distributions across genres and by the inherently subjective nature of target genre classification labels. Including additional features and testing of alternative models may improve genre prediction.
+In this report we ask whether a k-nearest neighbours (k-NN) classification model can use descriptive audio features such as energy, key, mode, and speechiness, amongst others, to accurately predict a genre of the song from one of the following six music genre categories: EDM, latin, pop, R&B, rap and rock. Our tuned k-NN model achieved a test accuracy of `{python} round(test_accuracy_perc,2)`%, indicating that the selected audio features alone are only moderately effective at separating the six genres. Performance was limited by substantial overlap in feature distributions across genres and by the inherently subjective nature of target genre classification labels. Including additional features and testing of alternative models may improve genre prediction.
 
 ## Introduction
 
-Digital music collections have expanded rapidly in recent decades, and the recent market shift away from purchase of individual albums towards subscriptions to streaming platforms has significantly changed the way we listen to music (Wlomert et al., 2025). Streaming platforms like Spotify and Apple Music hold tens of millions of songs that can quickly become overwhelming for listeners exploring new music (Spotify ‘For the Record’, 2026; Apple Newsroom Release, 2022; Wlomert et al., 2025). Consequently, classification of defining song characteristics such as genre is increasingly useful for suggesting related songs, and building customized, genre-specific playlists. 
+Digital music collections have expanded rapidly in recent decades, and the recent market shift away from purchase of individual albums towards subscriptions to streaming platforms has significantly changed the way we listen to music [@wlomert2025driving]. Streaming platforms like Spotify and Apple Music hold tens of millions of songs that can quickly become overwhelming for listeners exploring new music [@spotify2026about; @apple2022; @wlomert2025driving]. Consequently, classification of defining song characteristics such as genre is increasingly useful for suggesting related songs, and building customized, genre-specific playlists. 
 
-Music information retrieval (MIR) is an active area of research, and music genre classification has been identified as a challenging task given the diversity of audio features and the subjective, dynamic definitions of unique genres (Ramirez and Flores, 2020). Previous work on music genre classification has employed several machine learning algorithms, including Support Vector Machines (SVMs), k-Nearest-Neighbour (k-NN) classification algorithms, and has more recently involved advanced deep learning techniques (Narkhede et al., 2022; Ramirez and Flores, 2020). Here, we investigate the effectiveness of a k-NN model and ask whether a k-NN model can predict a candidate genre for songs based on various song features. We selected a k-NN model based on its simplicity and interpretability for predicting the genre of future related songs.
+Music information retrieval (MIR) is an active area of research, and music genre classification has been identified as a challenging task given the diversity of audio features and the subjective, dynamic definitions of unique genres [@ramirez2020machine]. Previous work on music genre classification has employed several machine learning algorithms, including Support Vector Machines (SVMs), k-Nearest-Neighbour (k-NN) classification algorithms, and has more recently involved advanced deep learning techniques [@narkhede2021; @ramirez2020machine]. Here, we investigate the effectiveness of a k-NN model and ask whether a k-NN model can predict a candidate genre for songs based on various song features. We selected a k-NN model based on its simplicity and interpretability for predicting the genre of future related songs.
 
-In our study, we use Spotify song data (R for Data Science Online Learning Community, 2020) collected from the Spotify Web API using the spotifyr package (Thompson et al., 2024). This data set contains total 28,356 unique songs, each with twelve numeric audio descriptive features. These features include:
+In our study, we use Spotify song data [@tidytuesday2020spotify] collected from the Spotify Web API using the spotifyr package [@thompson2024spotifyr]. This data set contains total 28,356 unique songs, each with twelve numeric audio descriptive features. These features include:
 
 1. danceability (scale of 0-1, based on a combination of musical elements); 
 2. energy (scale of 0-1, based on measure of intensity and activity); 
@@ -46,23 +52,26 @@ The target we aim to predict is a candidate playlist genre for the song, one of 
 
 ## Methods
 
-We used a K-Nearest Neighbors (KNN) classifier to predict a song's playlist genre based on its audio features. KNN works by identifying songs with similar feature values and using their genres to make a prediction, making it a suitable approach for exploring whether songs with similar audio characteristics tend to belong to the same genre. Rather than learning a fixed relationship between each feature and genre, the model relies on similarities between songs, which aligns with our question of whether audio features can help distinguish musical genres.
+We used a K-Nearest Neighbors (k-NN) classifier to predict a song's playlist genre based on its audio features. k-NN works by identifying songs with similar feature values and using their genres to make a prediction, making it a suitable approach for exploring whether songs with similar audio characteristics tend to belong to the same genre. Rather than learning a fixed relationship between each feature and genre, the model relies on similarities between songs, which aligns with our question of whether audio features can help distinguish musical genres.
 
-We evaluated the model using accuracy, which represents the proportion of songs correctly classified out of all predictions. We chose accuracy because it provides an intuitive measure of the model's overall performance across the genre categories. To determine the best-performing configuration, we used cross-validation on the training data to compare different feature subsets and values of k, then selected the combination with the highest mean cross-validation accuracy. Finally, we evaluated the selected model on the held-out test set to assess how well it generalized to unseen songs.
+We evaluated the model using accuracy, which represents the proportion of songs correctly classified out of all predictions. We chose accuracy because it provides an intuitive measure of the model's overall performance across the genre categories. To determine the best-performing configuration, we used cross-validation on the training data to compare different feature subsets and values of _k_, then selected the combination with the highest mean cross-validation accuracy. Finally, we evaluated the selected model on the held-out test set to assess how well it generalized to unseen songs.
 
 ### Data download and cleaning
 
-We downloaded the Spotify Songs dataset from TidyTuesday. Because each row represents a single playlist entry, songs that appear on multiple playlists are listed more than once.
+We downloaded the Spotify Songs dataset from TidyTuesday [@tidytuesday2020spotify]. Because each row represents a single playlist entry, songs that appear on multiple playlists are listed more than once.
 
 To prepare and clean the dataset, we kept only the columns needed for modelling: each song’s ID, title, artist, playlist genre (our target), and Spotify’s twelve numeric audio features (such as energy and tempo). Duplicate entries could put the same song in both the training and test sets and make a test score look better than it is. To prevent data leakage of this sort, we retain only the first occurrence of each song.
 
 
 ### Train/test split
 
-Before exploring the data or making any modelling decisions, we set aside 20% of the songs as a test set and kept the remaining 80% for training. We split the data so that each genre makes up the same share of both sets, and locked in the random split with a fixed seed (522) to make the process reproducible with the same test split. The test set will be untouched until we evaluate our final model.
+Before exploring the data or making any modelling decisions, we set aside 20% of the songs as a test set and kept the remaining 80% for training. We split the data so that each genre makes up the same share of both sets, and locked in the random split with a fixed seed (522) to make the process reproducible with the same test split. The number of song examples within each data set pre-cleaning, post-cleaning and post-split to training/test sets are detailed in @tbl-song-counts. The test set will be untouched until we evaluate our final model.
 
-```{python}
-pd.read_csv("../results/tables/song_counts.csv")
+```{python} 
+#| label: tbl-song-counts
+#| tbl-cap: Song examples (rows) count by dataset.
+song_counts = pd.read_csv("../results/tables/song_counts.csv")
+display(song_counts.style.hide(axis="index"))
 ```
 
 ### Exploratory data analysis
@@ -70,41 +79,46 @@ pd.read_csv("../results/tables/song_counts.csv")
 
 #### Summary of Training Data
 
-We explored the training set to understand the distribution of playlist genres and the audio features used for classification. Only training data was used to avoid influencing the analysis with information from the test set.
-
 ```{python}
 from IPython.display import display
 
 training_summary = pd.read_csv("../results/tables/training_summary.csv")
 overview = training_summary.set_index("Metric")["Value"]
 
-print("Training set: {:,} songs".format(overview["Training set"]))
-print("Number of playlist genres: {}".format(overview["Number of playlist genres"]))
-print("Missing values: {}".format(overview["Missing values"]))
+training_set_nrows = overview["Training set"].item()
+num_genres = overview["Number of playlist genres"].item()
+num_missing_vals = overview["Missing values"].item()
 ```
 
-**Table 1. Distribution of playlist genres in the training set.**
+We explored the training set to understand the distribution of playlist genres and the audio features used for classification. Only training data was used to avoid influencing the analysis with information from the test set. After cleaning, the training set contains `{python} training_set_nrows` songs, `{python} num_genres` unique playlist genres, and `{python} num_missing_vals` missing values.
+
 
 ```{python}
-display(pd.read_csv("../results/tables/genre_summary.csv"))
+#| label: tbl-genre-dist
+#| tbl-cap: Distribution of playlist genres in the training set.
+genre_dist = pd.read_csv("../results/tables/genre_summary.csv")
+rap_perc = genre_dist.loc[genre_dist['Playlist genre'] == 'rap', 'Percentage (%)'].item()
+latin_perc = genre_dist.loc[genre_dist['Playlist genre'] == 'latin', 'Percentage (%)'].item()
+num_rap_songs = genre_dist.loc[genre_dist['Playlist genre'] == 'rap', 'Number of songs'].item()
+num_latin_songs = genre_dist.loc[genre_dist['Playlist genre'] == 'latin', 'Number of songs'].item()
+
+display(genre_dist.style.hide(axis="index"))
 ```
 
-
-Table 1 shows the distribution of songs across six playlist genres in the training set. Rap has the most songs (19.0%), while Latin has the fewest (14.6%). Overall, the genre distribution is relatively balanced, with no single genre dominating the dataset.
-
-
-**Table 2. Descriptive statistics of continuous audio features in the training set.**
+Rap has the most songs (`{python} rap_perc`%), while Latin has the fewest (`{python} latin_perc`%). Overall, the genre distribution is relatively balanced, with no single genre dominating the dataset (@tbl-genre-dist).
 
 ```{python}
-display(pd.read_csv("../results/tables/feature_summary.csv"))
+#| label: tbl-descriptive-stats
+#| tbl-cap: Descriptive statistics of continuous audio features in the training set.
+desc_stats_table = pd.read_csv("../results/tables/feature_summary.csv")
+avg_danceability = desc_stats_table.loc[desc_stats_table['Audio feature'] == 'danceability', 'Mean'].item()
+avg_energy = desc_stats_table.loc[desc_stats_table['Audio feature'] == 'energy', 'Mean'].item()
+avg_tempo = desc_stats_table.loc[desc_stats_table['Audio feature'] == 'tempo', 'Mean'].item()
+
+display(desc_stats_table.style.hide(axis="index"))
 ```
 
-
-Table 2 summarizes the continuous audio features in the training set. Songs have an average danceability of 0.653, energy of 0.698, and tempo of approximately 121 BPM. The features have different measurement scales, especially tempo and duration compared to features ranging from 0 to 1. Therefore, feature scaling is important before applying KNN classification. Key and mode were excluded from this summary because they are discrete variables.
-
-
-
-
+Songs have an average danceability of `{python} avg_danceability`, energy of `{python} avg_energy`, and tempo of approximately `{python} round(avg_tempo,1)` BPM (@tbl-descriptive-stats). The features have different measurement scales, especially tempo and duration compared to features ranging from 0 to 1. Therefore, feature scaling is important before applying k-NN classification. Key and mode were excluded from this summary in @tbl-descriptive-stats because they are discrete variables.
 
 #### **Visualization of Training Data**
 
@@ -112,102 +126,98 @@ We created three visualizations using only the training data to explore the genr
 
 ![Number of songs in each playlist genre in the training set.](../results/figures/genre_distribution.png){#fig-genre-distribution}
 
-@fig-genre-distribution shows the distribution of playlist genres in the training set. Rap has the most songs (4,321), while Latin has the fewest (3,310). Overall, the six genres are relatively balanced, with no single genre dominating the training set.
+@fig-genre-distribution shows the distribution of playlist genres in the training set. Rap has the most songs (`{python} num_rap_songs`), while Latin has the fewest (`{python} num_latin_songs`). Overall, the six genres are relatively balanced, with no single genre dominating the training set.
 
 ![Distribution of song energy across playlist genres in the training set.](../results/figures/energy_by_genre.png){#fig-energy-by-genre}
 
-@fig-energy-by-genre compares the energy distributions across the six playlist genres. EDM has the highest median energy, while R&B has the lowest. However, the distributions overlap across genres, suggesting that energy alone may not be enough to classify songs accurately. Combining multiple audio features may help improve KNN classification.
-
-
+@fig-energy-by-genre compares the energy distributions across the six playlist genres. EDM has the highest median energy, while R&B has the lowest. However, the distributions overlap across genres, suggesting that energy alone may not be enough to classify songs accurately. Combining multiple audio features may help improve k-NN classification.
 
 ![Distributions of continuous audio features in the training set.](../results/figures/feature_distributions.png){#fig-feature-distributions}
 
-
-@fig-feature-distributions shows the distributions of the continuous audio features in the training set. Most songs have relatively high danceability and energy, while speechiness, acousticness, and instrumentalness are strongly right-skewed, with many values close to zero. Tempo is mostly concentrated around 100–150 BPM, and song duration is generally around 150–300 seconds. The features also have very different scales, highlighting the importance of feature scaling before KNN classification.
-
-
-
+@fig-feature-distributions shows the distributions of the continuous audio features in the training set. Most songs have relatively high danceability and energy, while speechiness, acousticness, and instrumentalness are strongly right-skewed, with many values close to zero. Tempo is mostly concentrated around 100–150 BPM, and song duration is generally around 150–300 seconds. The features also have very different scales, highlighting the importance of feature scaling before k-NN classification.
 
 ### Classification analysis
 
 We defined playlist_genre as our target variable and selected 12 numerical audio features as predictors. These features capture different characteristics of a song, including its rhythmic properties, energy, tonal attributes, and duration. We then separated the predictors and target labels for both the training and test sets, providing the inputs needed for feature selection, model training, and evaluation.
 
-We then used Mutual Information to rank the 12 audio features based on how informative they were for predicting playlist genre. Continuous features were treated as continuous variables, while key and mode were treated as discrete features since they represent musical categories rather than continuous measurements. This ranking allowed us to identify the most informative audio features and investigate whether using a smaller subset of predictors could improve classification performance.
+We then used Mutual Information to rank the 12 audio features based on how informative they were for predicting playlist genre (@tbl-feature_ranking). Continuous features were treated as continuous variables, while key and mode were treated as discrete features since they represent musical categories rather than continuous measurements. This ranking allowed us to identify the most informative audio features and investigate whether using a smaller subset of predictors could improve classification performance.
 
 ```{python}
-display(pd.read_csv("../results/tables/feature_ranking.csv"))
+#| label: tbl-feature_ranking
+#| tbl-cap: Audio feature ranking based on mutual information.
+feature_rank_table = pd.read_csv("../results/tables/feature_ranking.csv")
+display(feature_rank_table.style.hide(axis="index"))
 ```
 
 After ranking the features, we grouped them into subsets of the top 3, 5, and 8 features, along with the full set of 12 features. This allowed us to compare whether using fewer, more informative features could improve classification accuracy, or whether including additional audio characteristics would provide more useful information to the model.
 
-We then used stratified 5-fold cross-validation to compare KNN models across the four feature subsets and different values of *k*, ranging from 3 to 200. Since KNN relies on distances between observations, we included StandardScaler in each model pipeline to standardize the features, preventing variables with larger numerical scales, such as duration and tempo, from dominating the distance calculations. Stratification maintained the genre proportions across folds, while shuffling and a fixed random seed (522) ensured reproducibility. For each combination of feature subset and *k*, we recorded the mean and standard deviation of accuracy across the five folds to compare model performance and identify the most promising configuration.
+We then used stratified 5-fold cross-validation to compare k-NN models across the four feature subsets and different values of _k_, ranging from 3 to 200. Since k-NN relies on distances between observations, we included StandardScaler in each model pipeline to standardize the features, preventing variables with larger numerical scales, such as duration and tempo, from dominating the distance calculations. Stratification maintained the genre proportions across folds, while shuffling and a fixed random seed (522) ensured reproducibility. For each combination of feature subset and _k_, we recorded the mean and standard deviation of accuracy across the five folds to compare model performance and identify the most promising configuration (@tbl-cv-scores).
 
 ```{python}
-display(pd.read_csv("../results/tables/cv_results.csv").head(1))
+#| label: tbl-cv-scores
+#| tbl-cap: Stratified 5-fold cross-validation scores across candidate k-NN models.
+cv_scores_head = pd.read_csv("../results/tables/cv_results.csv").head(1)
+display(cv_scores_head.style.hide(axis="index"))
 ```
 
-We compared the mean cross-validation accuracy across the four feature subsets and different values of *k* using a heatmap. This visualization allows us to examine how the number of features and neighbors affect model performance and identify the configurations that achieve the highest accuracy, which can guide further tuning.
+We compared the mean cross-validation accuracy across the four feature subsets and different values of _k_ using a heatmap. This visualization allows us to examine how the number of features and neighbors affect model performance and identify the configurations that achieve the highest accuracy, which can guide further tuning (@fig-cv-heatmap).
 
-![KNN Cross-Validation Heatmap](../results/figures/knn_cv_heatmap.png)
+![k-NN Cross-Validation Heatmap](../results/figures/knn_cv_heatmap.png){#fig-cv-heatmap}
 
-The Top 8 feature subset generally achieved the highest cross-validation accuracy, outperforming the Top 3 and Top 5 subsets across most values of *k*. Its accuracy increased as the number of neighbors grew before plateauing at approximately 50.1%–50.4%. Although the All 12 feature subset also performed competitively, it did not consistently outperform Top 8, suggesting that additional features did not improve classification performance. We therefore focused on the Top 8 subset and the larger values of *k*, conducting a finer search between 98 and 107 across all feature subsets to compare neighboring configurations and identify the best-performing model.
+The Top 8 feature subset generally achieved the highest cross-validation accuracy, outperforming the Top 3 and Top 5 subsets across most values of _k_ (@tbl-cv-scores). Its accuracy increased as the number of neighbors grew before plateauing at approximately 50.1%–50.4%. Although the All 12 feature subset also performed competitively, it did not consistently outperform Top 8, suggesting that additional features did not improve classification performance. We therefore focused on the Top 8 subset and the larger values of _k_, conducting a finer search between 98 and 107 across all feature subsets to compare neighboring configurations and identify the best-performing model (@tbl-cv-scores-fine; @fig-fine-cv-heatmap).
 
 ```{python}
-display(pd.read_csv("../results/tables/fine_cv_results.csv").head(1))
+#| label: tbl-cv-scores-fine
+#| tbl-cap: Top 8 feature model fine-scale cross-validation scores across candidate k-values.
+fine_cv_scores_head = pd.read_csv("../results/tables/fine_cv_results.csv").head(1)
+top_k = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('k')].item()
+best_cv_mean = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('mean_cv_accuracy')].item()*100
+best_cv_sd = fine_cv_scores_head.iloc[0, fine_cv_scores_head.columns.get_loc('std_cv_accuracy')].item()*100
+
+display(fine_cv_scores_head)
 ```
 
-![KNN Fine Cross-Validation Heatmap](../results/figures/knn_fine_cv_heatmap.png)
+![k-NN Fine Cross-Validation Heatmap](../results/figures/knn_fine_cv_heatmap.png){#fig-fine-cv-heatmap}
 
-The fine-tuning results identified the Top 8 feature subset with *k* = 103 as the best configuration, achieving a mean 5-fold cross-validation accuracy of 50.36% and a standard deviation of 1.12%. The performance differences across neighboring values of *k* were relatively small, indicating that accuracy remained stable within this range. We therefore selected this configuration for the final model evaluation on the held-out test set.
+The fine-tuning results identified the Top 8 feature subset with _k_ = `{python} top_k` as the best configuration, achieving a mean 5-fold cross-validation accuracy of `{python} round(best_cv_mean,2)`% and a standard deviation of `{python} round(best_cv_sd,2)`%. The performance differences across neighboring values of _k_ were relatively small, indicating that accuracy remained stable within this range. We therefore selected this configuration for the final model evaluation on the held-out test set.
 
-```{python}
-test_results = pd.read_csv("../results/tables/test_results.csv")
-
-test_accuracy = test_results["test_accuracy"].iloc[0]
-
-print("Test Accuracy: {:.4f}".format(test_accuracy))
-```
-
-Using the selected Top 8 feature subset and (*k* = 103), we fitted the final KNN model on the full training set and evaluated it on the held-out test set. The model achieved a test accuracy of **50.56%**, correctly classifying approximately half of the songs. This indicates that the selected audio features provide some predictive information about playlist genre, but are not sufficient to reliably distinguish between all genres.
+Using the selected Top 8 feature subset and (_k_ = `{python} top_k`), we fitted the final k-NN model on the full training set and evaluated it on the held-out test set. The model achieved a test accuracy of **`{python} round(test_accuracy_perc,2)`%**, correctly classifying approximately half of the songs. This indicates that the selected audio features provide some predictive information about playlist genre, but are not sufficient to reliably distinguish between all genres.
 
 ## Results
 
 To further examine model performance, we evaluated its predictions across individual genres using precision, recall, and F1-score. This allows us to identify which genres were more accurately classified and which were more challenging for the model to distinguish.
 
 ```{python}
-display(pd.read_csv("../results/tables/classification_report.csv"))
+#| label: tbl-classification-report
+#| tbl-cap: Classification report for selected best model.
+class_report = pd.read_csv("../results/tables/classification_report.csv")
+edm_recall = class_report.loc[class_report['Unnamed: 0'] == 'edm', 'recall'].item()*100
+edm_f1 = class_report.loc[class_report['Unnamed: 0'] == 'edm', 'f1-score'].item()*100
+pop_f1 = class_report.loc[class_report['Unnamed: 0'] == 'pop', 'f1-score'].item()*100
+latin_recall = class_report.loc[class_report['Unnamed: 0'] == 'latin', 'recall'].item()*100
+rock_precision = class_report.loc[class_report['Unnamed: 0'] == 'rock', 'precision'].item()*100
+
+class_report = class_report.set_index('Unnamed: 0')
+class_report.index.name = None
+display(class_report)
 ```
 
-The model's performance varied considerably across genres. EDM achieved the highest recall (67.11%) and F1-score (60.45%), followed by rap, indicating that these genres were relatively easier for the model to identify. Rock had the highest precision (59.85%), suggesting that its predictions were comparatively reliable. In contrast, pop had the lowest F1-score (36.97%), while Latin also showed relatively low recall (37.48%). These differences suggest that the selected audio features may capture characteristics of certain genres more effectively than others.
+The model's performance varied considerably across genres (@tbl-classification-report). EDM achieved the highest recall (`{python} round(edm_recall, 2)`%) and F1-score (`{python} round(edm_f1, 2)`%), followed by rap, indicating that these genres were relatively easier for the model to identify. Rock had the highest precision (`{python} round(rock_precision, 2)`%), suggesting that its predictions were comparatively reliable. In contrast, pop had the lowest F1-score (`{python} round(pop_f1, 2)`%), while Latin also showed relatively low recall (`{python} round(latin_recall, 2)`%). These differences suggest that the selected audio features may capture characteristics of certain genres more effectively than others.
 
 We also compared the actual genre distribution in the test set with the distribution of genres predicted by the model. This comparison helps identify whether the model tends to favor certain genres or systematically underpredicts others.
 
-![Actual vs. Predicted Genre Distribution](../results/figures/actual_vs_predicted_genre_distribution.png)
+![Actual vs. Predicted Genre Distribution](../results/figures/actual_vs_predicted_genre_distribution.png){#fig-actual-v-pred-genre-dist}
 
-The predicted genre distribution differed from the actual distribution in the test set. EDM and rap were overpredicted, while Latin was notably underpredicted. The model predicted approximately 1,190 EDM songs compared with fewer than 1,000 actual songs, while the number of predicted Latin songs was substantially lower than the actual count. Although the predicted counts for pop, R&B, and rock were relatively close to their actual distributions, this does not necessarily indicate accurate classification at the individual-song level. These discrepancies highlight differences in prediction behavior across genres and may help explain the uneven classification performance observed.
+The predicted genre distribution differed from the actual distribution in the test set (@fig-actual-v-pred-genre-dist). EDM and rap were overpredicted, while Latin was notably underpredicted. The model predicted approximately 1,190 EDM songs compared with fewer than 1,000 actual songs, while the number of predicted Latin songs was substantially lower than the actual count. Although the predicted counts for pop, R&B, and rock were relatively close to their actual distributions, this does not necessarily indicate accurate classification at the individual-song level. These discrepancies highlight differences in prediction behavior across genres and may help explain the uneven classification performance observed.
 
 ## Discussion
 
 In this analysis, we found that it is difficult to accurately predict music genre from 12 numerical audio features alone. These results suggest that audio features alone are not always sufficient for reliable genre classification, and consideration of other additional information and song metadata may be needed to accurately predict genre classification. However, despite its moderate accuracy score, this k-NN model could still support rough suggestions for similar genres when building playlists or recommending related songs. 
 
-Our final k-NN model achieved a final accuracy score of 50.56% on the test dataset. This score was lower than expected, and the optimum number of neighbours (k=103) was unexpectedly high. In this case, a large k likely reflects heavily overlapping genre classes amongst the examined 8 features, leading to averaging over many neighbours to reduce overfitting to individual nearby songs. However, results show that prediction scores varied across genres, potentially indicating more unique audio feature values for genres such as EDM and rap compared to other genres. To improve on this model, future work could include additional features not included in the current analysis, such as song title or artist, and testing of alternative model approaches such as Support Vector Machines (SVM) which have shown success for music genre classification in the field of music information retrieval (MIR) (Ramirez and Flores, 2020). 
+Our final k-NN model achieved a final accuracy score of `{python} round(test_accuracy_perc,2)`% on the test dataset. This score was lower than expected, and the optimum number of neighbours (_k_=`{python} top_k`) was unexpectedly high. In this case, a large _k_ likely reflects heavily overlapping genre classes amongst the examined 8 features, leading to averaging over many neighbours to reduce overfitting to individual nearby songs. However, results show that prediction scores varied across genres, potentially indicating more unique audio feature values for genres such as EDM and rap compared to other genres. To improve on this model, future work could include additional features not included in the current analysis, such as song title or artist, and testing of alternative model approaches such as Support Vector Machines (SVM) which have shown success for music genre classification in the field of music information retrieval (MIR) [@ramirez2020machine]. 
 
 A key assumption of this analysis is that the provided target genres are an accurate representation of the true genre of the songs used in both training and testing. However, this was ultimately influenced by our initial decision to keep only the first occurrence of songs that were classified to multiple different genres, which itself illustrates the difficulty of defining one specific genre for any given song. Music genres are inherently subjective labels that can be vary across listeners and over time. Because all our data came from a single streaming service (Spotify) and was collected in one specific time range (2020-2021), this model may not generalize well to music genre classification from other time ranges or streaming platforms. 
 
 Overall, music genres can often have intersecting boundaries, and the overlapping audio features revealed in this analysis, makes for a difficult classification task. The findings of this analysis highlight that genre is a dynamic, context-dependent label rather than a fixed characteristic of a given song. Model predicted genres should therefore be treated as suggestions rather than definitive categories, and streaming services should be cautious of relying on models exclusively given how they could affect artist exposure or listener recommendations.
 
 ## References
-
-Apple Newsroom Release. (October 3, 2022). “Celebrating 100 million songs”. Accessed on 20-Nov-2026: https://www.apple.com/ca/newsroom/2022/10/celebrating-100-million-songs/
-
-Narkhede, N., Mathur, S., Bhaskar, A. (2022). Machine Learning Techniques for Music Genre Classification. In: Joshi, A., Mahmud, M., Ragel, R.G., Thakur, N.V. (eds) Information and Communication Technology for Competitive Strategies (ICTCS 2020). Lecture Notes in Networks and Systems, vol 191. Springer, Singapore. https://doi.org/10.1007/978-981-16-0739-4_15
-
-R for Data Science Online Learning Community. (2020). Spotify songs [Data set]. TidyTuesday. https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
-
-Ramirez, J., & Flores, M. J. (2020). Machine learning for music genre: multifaceted review and experimentation with audioset. Journal of Intelligent Information Systems, 55(3), 469-499. https://doi.org/10.1007/s10844-019-00582-9
-
-Thompson C, Antal D, Parry J, Phipps D, Wolff T (2024). spotifyr: R Wrapper for the 'Spotify' Web API. doi: 10.32614/CRAN.package.spotifyr. R package version 2.2.5, https://CRAN.R-project.org/package=spotifyr.
-
-Spotify For the Record. (Accessed 20-Nov-2026). “About Spotify”. https://newsroom.spotify.com/company-info/
-
-Wlomert, N., Papies, D., & van Heerde, H. J. (2025). Driving Music Demand in the Age of Streaming: Understanding the Heterogeneity in Curated Playlist Effectiveness. Journal of Marketing, 0(0). https://doi.org/10.1177/00222429251395986
