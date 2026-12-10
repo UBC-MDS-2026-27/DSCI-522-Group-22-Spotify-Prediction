@@ -31,10 +31,22 @@ ValueError
 
 Examples
 ________
->>> data = pd.DataFrame({
-})
->>> feature_correlation(data, ['a','b','c'])
-
+>>> data = pd.DataFrame(
+        {
+            "a": [1.0, 2.0, 3.0, 4.0],
+            "b": [1.0, 2.0, 3.2, 4.2],
+            "c": [4.0, 3.0, 2.0, 1.1],
+            "d": [1.0, -1.0, 1.0, -1.0],
+        }
+    )
+>>> feature_correlation(data, ['a','b','c','d'])
+      feature1 feature2 abs_correlation
+    0     a      b     0.999315
+    1     a      c     0.999681
+    2     a      d     0.447214
+    3     b      c     0.999378
+    4     b      d     0.413803
+    5     c      d     0.437854
 """
 import pandas as pd
 
