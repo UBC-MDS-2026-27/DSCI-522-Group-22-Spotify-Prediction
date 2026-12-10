@@ -44,7 +44,18 @@ We agree to:
 - We will not present AI-generated content or work as our own without appropriate review, verification, and disclosure where required.
 - We will disclose AI use where required by the course and maintain transparency about how it supported our work.
 
-## 7. Handling Breaches
+## 7. Unacceptable Behaviors
+
+The following behaviors are unacceptable within our project team and its communication channels:
+
+- Harassment, bullying, intimidation, or personal attacks against any team member.
+- Discriminatory, offensive, or disrespectful language or behavior.
+- Deliberately excluding team members from discussions or decision-making.
+- Sharing another team member's private information without their consent.
+- Plagiarism, falsification of results, or misrepresentation of individual contributions.
+- Retaliation against anyone who raises a concern or reports inappropriate behavior.
+
+## 8. Handling Breaches
 
 If a team member does not follow this Code of Conduct, we will:
 1. Address the concern respectfully and directly whenever appropriate.
@@ -54,7 +65,7 @@ If a team member does not follow this Code of Conduct, we will:
 
 Repeated or serious concerns that cannot be resolved within the group will be escalated to the instructor or course staff when necessary.
 
-## 8. Contact and Reporting
+## 9. Contact and Reporting
 
 If you have questions, concerns, or wish to report a conduct-related issue regarding our team, you may contact any team member directly via email:
 - **Vaibhav Korrapati:** vaikor26@student.ubc.ca
@@ -66,7 +77,7 @@ All concerns will be treated respectfully and handled with discretion. We will m
 
 For concerns that cannot be resolved within the team, individuals may contact the course instructor or relevant UBC course staff for further assistance.
 
-## 9. Review and Commitment
+## 10. Review and Commitment
 
 We will revisit this Code of Conduct throughout the project, particularly if our working arrangements or expectations need to change. We agree to uphold these principles, communicate in good faith, and contribute to an environment where all four team members feel respected, supported, and accountable.
 
