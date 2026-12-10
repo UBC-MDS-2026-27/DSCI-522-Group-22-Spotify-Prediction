@@ -74,53 +74,25 @@ Both commands should return a version response. This step is only to verify that
 
     Wait for the download to finish before moving to the next step.
 
-5.  Run the analysis scripts inside the container
-
-    Make sure you are in the root directory of the repository, and run the following commands in order. Each script reads the files written by the one before it.
-
-    Download the raw data to `data/raw/`:
-
-    ``` bash
-    docker compose run --rm analysis-env uv run python scripts/download_data.py --url https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-01-21/spotify_songs.csv --write-to data/raw/spotify_songs.csv
-    ```
-
-    Clean the data, split it into training and test sets in `data/processed/`, and save the number of songs at each step to `results/tables/`:
-
-    ``` bash
-    docker compose run --rm analysis-env uv run python scripts/clean_and_split_data.py --raw-data data/raw/spotify_songs.csv --data-to data/processed --tables-to results/tables --seed 522
-    ```
-
-    Check that the cleaned and training data pass all validation checks:
-
-    ``` bash
-    docker compose run --rm analysis-env uv run python scripts/validate_data.py --clean-data-path data/processed/spotify_songs_clean.csv --train-data-path data/processed/spotify_train.csv
-    ```
-
-    Generate exploratory tables and figures using the training data, and save them to `results/tables/` and `results/figures/`:
-
-    ``` bash
-    docker compose run --rm analysis-env uv run python scripts/eda.py --train-data data/processed/spotify_train.csv --tables-to results/tables --figures-to results/figures
-    ```
-    
-    Fit the KNN model using the training data, tune hyperparameters through cross-validation, and evaluate the final model on the test data. Save the model, figures, and evaluation results to `results/`:
-
-    ``` bash
-    docker compose run --rm analysis-env uv run python scripts/modelling.py --train-input data/processed/spotify_train.csv --test-input data/processed/spotify_test.csv --output results --seed 522
-    ```
-
-    To see what a script does and the arguments it takes, run it with `--help`.
-
-6.  Render the report inside the container
+5.  Run the analysis inside the container
 
     From the root directory of the repository, run:
 
     ``` bash
-    docker compose run --rm analysis-env uv run quarto render analysis/spotify-genre-prediction.qmd
+    docker compose run --rm analysis-env make all
     ```
 
-    The report reads the data and results saved by the scripts in step 5, so make sure they have all finished first.
+    This runs the whole analysis in order using the `Makefile`. It downloads the data, cleans and splits it, checks it with the data validation script, creates the exploratory tables and figures, and tunes and evaluates the model. It then renders the report and copies it to `docs/index.html` for GitHub Pages. This takes a few minutes.
 
-7.  Access the rendered report
+    Make only reruns a step when its script or input files have changed, so running `make all` again right away does nothing. To delete everything the analysis made and start again from scratch, run:
+
+    ``` bash
+    docker compose run --rm analysis-env make clean
+    ```
+
+    The scripts the `Makefile` runs are in `scripts/`. To see what a script does and the arguments it takes, run it with `--help`, for example `docker compose run --rm analysis-env uv run python scripts/eda.py --help`.
+
+6.  Access the rendered report
 
     After rendering finishes, locate the generated HTML report in the project directory. The expected report file is: `analysis/spotify-genre-prediction.html`
 
@@ -142,7 +114,7 @@ Both commands should return a version response. This step is only to verify that
     open analysis/spotify-genre-prediction.html
     ```
 
-8.  Container cleanup
+7.  Container cleanup
 
     The `--rm` option in the commands above automatically removes the temporary container after each command finishes. You do not need to manually stop or remove it.
 
@@ -183,8 +155,8 @@ The test results will be displayed in the terminal.
 - Problem : Commands are not recognized or fail to run\
   Solution : Make sure you are running the commands from the root directory of the cloned DSCI-522-Group-22-Spotify-Prediction repository. On Windows, use PowerShell or Git Bash. On macOS, use Terminal.
 
-- Problem : Report rendering fails\
-  Solution : Check the error message in the terminal. Make sure you are using the rendering command from step 6 exactly as written, including the report path, and that Docker is running.
+- Problem : `make all` fails partway through\
+  Solution : Check the error message in the terminal to see which step failed. Make sure you are running the command from step 5 exactly as written, from the root directory of the repository, and that Docker is running. If the data validation step fails, the data did not pass one of the checks, and the error message says which one.
 
 - Problem : Report HTML cannot be found after rendering\
   Solution : Check the rendering output in the terminal to confirm whether Quarto completed successfully. If the report was rendered successfully but the HTML file is missing from your local project directory, verify that the project directory is correctly mounted into the container.
