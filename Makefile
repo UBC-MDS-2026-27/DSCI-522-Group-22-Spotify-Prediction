@@ -80,7 +80,7 @@ $(EDA_OUTPUTS) &: scripts/eda.py src/summarize_genres.py $(TRAIN) $(VALIDATED)
 
 # Tune, fit and evaluate the k-NN model, and save its tables, figures and the
 # fitted model.
-$(MODEL_OUTPUTS) &: scripts/modelling.py $(TRAIN) $(TEST) $(VALIDATED)
+$(MODEL_OUTPUTS) &: scripts/modelling.py src/dummy_baseline.py $(TRAIN) $(TEST) $(VALIDATED)
 	uv run python scripts/modelling.py \
 		--train-input $(TRAIN) \
 		--test-input $(TEST) \
