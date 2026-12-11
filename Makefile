@@ -38,7 +38,8 @@ MODEL_OUTPUTS = \
 	results/figures/knn_cv_heatmap.png \
 	results/figures/knn_fine_cv_heatmap.png \
 	results/figures/actual_vs_predicted_genre_distribution.png \
-	results/models/final_knn_model.joblib
+	results/models/final_knn_model.joblib \
+	results/tables/baseline_comparison.csv
 
 REPORT_QMD = analysis/spotify-genre-prediction.qmd
 REPORT_HTML = analysis/spotify-genre-prediction.html
