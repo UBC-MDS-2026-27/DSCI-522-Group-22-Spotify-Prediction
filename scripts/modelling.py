@@ -19,6 +19,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from sklearn.dummy import DummyClassifier
+
 TARGET = "playlist_genre"
 
 FEATURES = [
@@ -256,6 +258,18 @@ def main(train_input, test_input, output, seed):
         figures_dir / "knn_fine_cv_heatmap.png",
     )
 
+        # Evaluate the majority-class baseline using the same CV folds.
+    baseline_model = DummyClassifier(strategy="most_frequent")
+
+    baseline_scores = cross_val_score(
+        baseline_model,
+        X_train,
+        y_train,
+        cv=cv,
+        scoring="accuracy",
+        n_jobs=-1,
+    )
+
     # Fit the best configuration from the fine search on all training data.
     best_result = fine_results.iloc[0]
     best_subset_name = best_result["feature_subset"]
@@ -318,6 +332,8 @@ def main(train_input, test_input, output, seed):
                 "std_cv_accuracy": best_result["std_cv_accuracy"],
                 "test_accuracy": test_accuracy,
                 "seed": seed,
+                "baseline_cv_accuracy": baseline_scores.mean(),
+                "baseline_cv_std": baseline_scores.std(),
             }
         ]
     )
