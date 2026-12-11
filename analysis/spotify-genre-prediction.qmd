@@ -183,28 +183,6 @@ The fine-tuning results identified the Top 8 feature subset with _k_ = `{python}
 
 Using the selected Top 8 feature subset and (_k_ = `{python} top_k`), we fitted the final k-NN model on the full training set and evaluated it on the held-out test set. The model achieved a test accuracy of **`{python} round(test_accuracy_perc,2)`%**, correctly classifying approximately half of the songs. This indicates that the selected audio features provide some predictive information about playlist genre, but are not sufficient to reliably distinguish between all genres.
 
-```{python}
-baseline_comparison = pd.read_csv(
-    "../results/tables/baseline_comparison.csv"
-)
-
-dummy_test_accuracy = baseline_comparison.loc[
-    baseline_comparison["model"] == "Dummy Classifier",
-    "test_accuracy",
-].iloc[0]
-```
-
-To establish a baseline for evaluating the k-NN model, we used a Dummy Classifier with the most frequent strategy, which always predicts the most frequent genre in the training set without considering any audio features. The baseline achieved a test accuracy of **`{python} float(round(dummy_test_accuracy * 100, 2))`%**, compared to **`{python} round(test_accuracy * 100, 2)`%** for the final k-NN model. This represents an improvement of **`{python} float(round((test_accuracy - dummy_test_accuracy) * 100, 2))` percentage points**, demonstrating that the k-NN model captures meaningful patterns in the selected audio features beyond simply predicting the majority genre.
-
-```{python}
-#| label: tbl-baseline-comparison
-#| tbl-cap: "Test accuracy comparison between the Dummy Classifier and final k-NN model."
-
-baseline_comparison = pd.read_csv("../results/tables/baseline_comparison.csv")
-
-display(baseline_comparison.style.format({"test_accuracy": "{:.2%}"}))
-```
-
 ## Results
 
 To further examine model performance, we evaluated its predictions across individual genres using precision, recall, and F1-score. This allows us to identify which genres were more accurately classified and which were more challenging for the model to distinguish.
