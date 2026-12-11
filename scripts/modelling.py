@@ -4,6 +4,8 @@ Reads the processed training and test datasets, ranks audio features using
 Mutual Information, compares feature subsets with cross-validation, tunes k,
 and saves the final model and evaluation outputs.
 """
+import os
+import sys
 
 from pathlib import Path
 
@@ -19,6 +21,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.dummy_baseline import run_dummy_baseline
 
 TARGET = "playlist_genre"
