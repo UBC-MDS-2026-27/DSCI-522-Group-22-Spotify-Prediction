@@ -1,8 +1,8 @@
-
 import pandas as pd
 import pytest
 
 from src.dummy_baseline import run_dummy_baseline
+
 
 # Normal Case
 def test_dummy_baseline_normal_case():
@@ -18,6 +18,7 @@ def test_dummy_baseline_normal_case():
     assert result["train_accuracy"] == pytest.approx(4 / 6)
     assert result["test_accuracy"] == pytest.approx(2 / 3)
 
+
 # Normal Case
 def test_dummy_baseline_returns_accuracy_dictionary():
     """Test that the function returns both accuracy metrics."""
@@ -32,6 +33,7 @@ def test_dummy_baseline_returns_accuracy_dictionary():
     assert isinstance(result, dict)
     assert set(result.keys()) == {"train_accuracy", "test_accuracy"}
 
+
 # Edge Case
 def test_dummy_baseline_single_class():
     """Test baseline behavior when training data contains one class."""
@@ -45,6 +47,7 @@ def test_dummy_baseline_single_class():
 
     assert result["train_accuracy"] == 1.0
     assert result["test_accuracy"] == 0.5
+
 
 # Error Case
 def test_dummy_baseline_mismatched_training_lengths():
