@@ -19,7 +19,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.baseline import run_dummy_baseline
+from src.dummy_baseline import run_dummy_baseline
 
 TARGET = "playlist_genre"
 
