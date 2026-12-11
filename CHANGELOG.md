@@ -33,4 +33,53 @@
 
 - **Peer Reviewer 1 (waiwai9943): Reproducibility & Dependencies**
   The reviewer suggested explicitly listing the individual Python packages used in the analysis, even though the project is containerized.
-  Added a table of all 13 direct Python dependencies and the pytest development dependency, including their versions and purposes. Clarified that the dependencies are locked in `uv.lock` and installed in the Docker environment. ([Peer review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8), [#119](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/119))
+  Added a table of all 13 direct Python dependencies and the pytest development dependency, including their versions and purposes. Clarified that the dependencies are locked in `uv.lock` and installed in the Docker environment. ([Peer review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8), [#119](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/119), [PR #122](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/122))
+
+  **Initial version:**
+  > ## Dependencies
+  >
+  > The project environment is managed through Docker to ensure reproducibility across different operating systems. The following tools and versions are used within the project environment:
+  >
+  > - [uv](https://docs.astral.sh/uv/) 0.13.7
+  >
+  > - [Quarto](https://quarto.org/) 1.11.9
+  >
+  > - Python 3.13
+  >
+  > Users do not need to install these dependencies individually on their local machines to run the analysis. Docker will provide the required environment.
+
+  **Revised version:**
+  > ## Dependencies
+  >
+  > The project environment is managed through Docker to ensure reproducibility across different operating systems. The following tools and versions are used within the project environment:
+  >
+  > - [uv](https://docs.astral.sh/uv/) 0.13.7
+  >
+  > - [Quarto](https://quarto.org/) 1.11.9
+  >
+  > - Python 3.13
+  >
+  > ### Python packages
+  >
+  > The following Python packages are specified in [`pyproject.toml`](pyproject.toml):
+  >
+  > | Package | Version | Purpose |
+  > |---|---|---|
+  > | altair | 6.3.0 | Data visualization |
+  > | click | 8.5.1 | Command-line interfaces |
+  > | ipykernel | 7.4.0 | Python kernel |
+  > | jupyter | 1.1.1 | Notebook execution |
+  > | matplotlib | 3.11.2 | Data visualization |
+  > | nbclient | 0.11.0 | Notebook execution |
+  > | numpy | 2.5.5 | Numerical computation |
+  > | pandas | 3.1.1 | Data manipulation |
+  > | pandera | 0.36.0 | Data validation |
+  > | pyyaml | 6.0.3 | YAML processing |
+  > | requests | 2.34.2 | Data downloading |
+  > | scikit-learn | 1.9.1 | Machine learning |
+  > | vl-convert-python | 1.9.0.post1 | Chart export |
+  > | pytest | 9.2.0 | Unit testing (development dependency) |
+  >
+  > Python dependencies are locked in [`uv.lock`](uv.lock) and installed in the Docker environment using `uv sync --locked`.
+  >
+  > Users do not need to install these dependencies individually on their local machines to run the analysis. Docker will provide the required environment.
