@@ -30,3 +30,17 @@
   > The team will aim to complete implementation and open pull requests ahead of the final internal review period, rather than waiting until the official submission deadline. Reviewers should have time to provide feedback, and authors should have time to address requested changes before the work is merged.
   > 
   > The proofreader will also create the required GitHub release for the milestone. The team will confirm that the final submission and release are complete before the official deadline.
+
+- **Peer Reviewer (berrypop-web): Model Evaluation – Baseline Comparison**  
+  The reviewer noted that the reported 50.56% test accuracy lacked a baseline for comparison, making it difficult to assess the model's performance. They suggested adding a `DummyClassifier(strategy="most_frequent")` to provide a reference point.  
+  Added a Dummy Classifier baseline, achieving 19.04% test accuracy, and generated a comparison table against the final k-NN model. Updated the Methods section to explain the baseline and highlight the 31.52 percentage-point improvement, providing clearer context for interpreting model performance. ([Peer Review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8#issuecomment-7544489024), [#124](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/124))
+
+  **Initial version:**
+  > No baseline model was included. The Methods section reported the k-NN test accuracy (50.56%) without a reference model for comparison.
+
+  **Revised version:**
+  > - Added a Dummy Classifier using the most_frequent strategy as a baseline model.
+  > 
+  > - Added a comparison table showing the test accuracy of the Dummy Classifier (19.04%) and final k-NN model (50.56%).
+  > 
+  > - Updated the Methods section to explain the baseline, report the 31.52 percentage-point improvement, and provide context for evaluating model performance.

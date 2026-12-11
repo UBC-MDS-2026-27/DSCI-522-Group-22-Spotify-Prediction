@@ -19,6 +19,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from sklearn.dummy import DummyClassifier
+
 TARGET = "playlist_genre"
 
 FEATURES = [
@@ -131,6 +133,24 @@ def run_cross_validation(
         .reset_index(drop=True)
     )
 
+def run_dummy_baseline(
+    X_train,
+    y_train,
+    X_test,
+    y_test,
+):
+    """Evaluate a majority-class dummy classifier baseline."""
+    dummy = DummyClassifier(strategy="most_frequent")
+
+    dummy.fit(X_train, y_train)
+
+    train_accuracy = dummy.score(X_train, y_train)
+    test_accuracy = dummy.score(X_test, y_test)
+
+    return {
+        "train_accuracy": train_accuracy,
+        "test_accuracy": test_accuracy,
+    }
 
 @click.command()
 @click.option(
@@ -256,6 +276,18 @@ def main(train_input, test_input, output, seed):
         figures_dir / "knn_fine_cv_heatmap.png",
     )
 
+    dummy_results = run_dummy_baseline(
+    X_train,
+    y_train,
+    X_test,
+    y_test)
+
+    dummy_test_accuracy = dummy_results["test_accuracy"]
+
+    click.echo("\nDummy Classifier Baseline:")
+    click.echo(f"Train Accuracy: {dummy_results['train_accuracy']:.4f}")
+    click.echo(f"Test Accuracy: {dummy_test_accuracy:.4f}")
+
     # Fit the best configuration from the fine search on all training data.
     best_result = fine_results.iloc[0]
     best_subset_name = best_result["feature_subset"]
@@ -271,6 +303,25 @@ def main(train_input, test_input, output, seed):
     # Evaluate once on the held-out test set.
     y_pred = final_model.predict(X_test[final_features])
     test_accuracy = accuracy_score(y_test, y_pred)
+
+    # Compare dummy baseline and final KNN test accuracy.
+    baseline_comparison = pd.DataFrame(
+        [
+            {
+                "model": "Dummy Classifier",
+                "test_accuracy": dummy_test_accuracy,
+            },
+            {
+                "model": f"k-NN ({best_subset_name}, k={final_k})",
+                "test_accuracy": test_accuracy,
+            },
+        ]
+    )
+
+    baseline_comparison.to_csv(
+        tables_dir / "baseline_comparison.csv",
+        index=False,
+    )
 
     # Compare actual and predicted genre distributions.
     genres = sorted(set(y_test.unique()).union(set(y_pred)))
@@ -318,6 +369,7 @@ def main(train_input, test_input, output, seed):
                 "std_cv_accuracy": best_result["std_cv_accuracy"],
                 "test_accuracy": test_accuracy,
                 "seed": seed,
+                "baseline_test_accuracy": dummy_results["test_accuracy"]
             }
         ]
     )
@@ -353,6 +405,8 @@ def main(train_input, test_input, output, seed):
     click.echo(f"Mean CV accuracy: {best_result['mean_cv_accuracy']:.4f}")
     click.echo(f"Test accuracy: {test_accuracy:.4f}")
     click.echo(f"Saved outputs to: {output}")
+    click.echo(f"Dummy baseline accuracy: {dummy_test_accuracy:.4f}")
+    click.echo(f"Improvement over baseline: "f"{(test_accuracy - dummy_test_accuracy) * 100:.2f} percentage points")
 
 
 if __name__ == "__main__":
