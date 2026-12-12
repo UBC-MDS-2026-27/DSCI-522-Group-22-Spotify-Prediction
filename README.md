@@ -171,6 +171,29 @@ The project environment is managed through Docker to ensure reproducibility acro
 
 - Python 3.13
 
+### Python packages
+
+The following Python packages are specified in [`pyproject.toml`](pyproject.toml):
+
+| Package | Version | Purpose |
+|---|---|---|
+| altair | 6.3.0 | Data visualization |
+| click | 8.5.1 | Command-line interfaces |
+| ipykernel | 7.4.0 | Python kernel |
+| jupyter | 1.1.1 | Notebook execution |
+| matplotlib | 3.11.2 | Data visualization |
+| nbclient | 0.11.0 | Notebook execution |
+| numpy | 2.5.5 | Numerical computation |
+| pandas | 3.1.1 | Data manipulation |
+| pandera | 0.36.0 | Data validation |
+| pyyaml | 6.0.3 | YAML processing |
+| requests | 2.34.2 | Data downloading |
+| scikit-learn | 1.9.1 | Machine learning |
+| vl-convert-python | 1.9.0.post1 | Chart export |
+| pytest | 9.2.0 | Unit testing (development dependency) |
+
+Python dependencies are locked in [`uv.lock`](uv.lock) and installed in the Docker environment using `uv sync --locked`.
+
 Users do not need to install these dependencies individually on their local machines to run the analysis. Docker will provide the required environment.
 
 ## Data
