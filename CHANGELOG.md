@@ -45,6 +45,6 @@
 - The model's name switches between k-NN and KNN as well as between "neighbours" and "neighbors". Pick one of each.
   Updated report to consistently refer to 'k-NN' (replacing all use of 'KNN') in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
 - "latin" is lowercase in the Summary and Introduction but capitalized everywhere else.
-  Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#PR](LINK))
+  Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#128](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/128))
 - The Introduction says streaming platforms hold "tens of millions" of songs, but the Apple source you cite is titled "Celebrating 100 million songs".
-  We chose to keep this as "tens of millions" to keep general as this line is a general comment on all streaming platforms, including Spotify.
+  We chose to keep this as "tens of millions" to keep general as this line is a general comment on all streaming platforms.
