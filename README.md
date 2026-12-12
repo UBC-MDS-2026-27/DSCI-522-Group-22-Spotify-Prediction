@@ -6,7 +6,7 @@ This repository was created as part of coursework (DSCI 522) in the UBC MDS prog
 
 ## Summary
 
-In this repository, we ask whether a song's genre can be predicted from its audio features. The dataset has about 33,000 songs drawn from Spotify playlists across six genres: EDM, Latin, pop, R&B, rap and rock. The data was collected with the `spotifyr` R package and sourced from the TidyTuesday project. We split the data into training and test sets, explore the training data, and then fit a classification model to predict each song's playlist genre.
+In this repository, we ask whether a song's genre can be predicted from its audio features. The dataset has about 33,000 songs drawn from Spotify playlists across six genres: EDM, Latin, pop, R&B, rap and rock. The data was collected using the `spotifyr` R package ([Thompson et al., 2024](https://CRAN.R-project.org/package=spotifyr)) and sourced from the TidyTuesday project ([R for Data Science Online Learning Community, 2020](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21)). We split the data into training and test sets, explore the training data, and then fit a classification model to predict each song's playlist genre.
 
 In the current iteration of our analysis, a k-nearest neighbours (k-NN) model correctly predicted the genre of about half of the songs in the test set (50.56%). This suggests that audio features alone are only moderately useful for telling these genres apart, and that adding other information about songs or trying other models may improve predictions.
 
@@ -188,3 +188,9 @@ Please read our [contributing guidelines](CONTRIBUTING.md) and the [code of cond
 ## Use of generative AI
 
 Team members used generative AI tools to varying degrees. Typical uses included boilerplate code, troubleshooting and documentation tweaks. For example, we used Claude and ChatGPT to set up the Docker container, debug the data validation checks and proofread the README. The research question, analysis decisions and interpretation of results are our own. Every commit, issue and pull request was created by a team member and all pull requests were reviewed by a human before merging.
+
+## References
+
+R for Data Science Online Learning Community. (2020). Spotify songs [Data set]. TidyTuesday. https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
+
+Thompson C, Antal D, Parry J, Phipps D, Wolff T (2024). spotifyr: R Wrapper for the 'Spotify' Web API. doi: 10.32614/CRAN.package.spotifyr. R package version 2.2.5, https://CRAN.R-project.org/package=spotifyr.
