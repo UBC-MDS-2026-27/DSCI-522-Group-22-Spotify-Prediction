@@ -54,8 +54,9 @@ $(RAW): scripts/download_data.py
 		--write-to $(RAW)
 
 # Clean the raw data, split it into training and test sets, and save the
-# number of songs at each step. One run of the script writes all four files.
-$(CLEAN) $(TRAIN) $(TEST) results/tables/song_counts.csv &: scripts/clean_and_split_data.py src/clean_songs.py $(RAW)
+# number of songs at each step and genre label conflicts.
+# One run of the script writes all five files.
+$(CLEAN) $(TRAIN) $(TEST) results/tables/song_counts.csv results/tables/genre_conflict_summary.csv &: scripts/clean_and_split_data.py src/clean_songs.py $(RAW)
 	uv run python scripts/clean_and_split_data.py \
 		--raw-data $(RAW) \
 		--data-to data/processed \
@@ -80,7 +81,7 @@ $(EDA_OUTPUTS) &: scripts/eda.py src/summarize_genres.py $(TRAIN) $(VALIDATED)
 
 # Tune, fit and evaluate the k-NN model, and save its tables, figures and the
 # fitted model.
-$(MODEL_OUTPUTS) &: scripts/modelling.py $(TRAIN) $(TEST) $(VALIDATED)
+$(MODEL_OUTPUTS) &: scripts/modelling.py src/dummy_baseline.py $(TRAIN) $(TEST) $(VALIDATED)
 	uv run python scripts/modelling.py \
 		--train-input $(TRAIN) \
 		--test-input $(TEST) \
@@ -89,7 +90,7 @@ $(MODEL_OUTPUTS) &: scripts/modelling.py $(TRAIN) $(TEST) $(VALIDATED)
 
 # Render the report. It depends on every table and figure it shows, so it is
 # rendered again whenever any of them change.
-$(REPORT_HTML): $(REPORT_QMD) analysis/references.bib results/tables/song_counts.csv $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
+$(REPORT_HTML): $(REPORT_QMD) analysis/references.bib results/tables/song_counts.csv results/tables/genre_conflict_summary.csv $(EDA_OUTPUTS) $(MODEL_OUTPUTS)
 	uv run quarto render $(REPORT_QMD)
 
 # Copy the rendered report to docs/, where GitHub Pages serves it from.

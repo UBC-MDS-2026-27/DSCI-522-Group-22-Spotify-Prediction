@@ -4,6 +4,8 @@ Reads the processed training and test datasets, ranks audio features using
 Mutual Information, compares feature subsets with cross-validation, tunes k,
 and saves the final model and evaluation outputs.
 """
+import os
+import sys
 
 from pathlib import Path
 
@@ -19,7 +21,8 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from sklearn.dummy import DummyClassifier
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from src.dummy_baseline import run_dummy_baseline
 
 TARGET = "playlist_genre"
 
@@ -132,25 +135,6 @@ def run_cross_validation(
         )
         .reset_index(drop=True)
     )
-
-def run_dummy_baseline(
-    X_train,
-    y_train,
-    X_test,
-    y_test,
-):
-    """Evaluate a majority-class dummy classifier baseline."""
-    dummy = DummyClassifier(strategy="most_frequent")
-
-    dummy.fit(X_train, y_train)
-
-    train_accuracy = dummy.score(X_train, y_train)
-    test_accuracy = dummy.score(X_test, y_test)
-
-    return {
-        "train_accuracy": train_accuracy,
-        "test_accuracy": test_accuracy,
-    }
 
 @click.command()
 @click.option(

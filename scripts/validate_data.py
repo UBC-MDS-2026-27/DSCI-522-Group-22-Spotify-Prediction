@@ -14,10 +14,16 @@ Attribution: This script is adapted from Timbers et al. Breast Cancer Predictor
 (https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/blob/2.0.0/scripts/validate_split_data.py)
 and DSCI 522 Textbook on pandera package (https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html)
 """
+import os
+import sys
 
 import click
 import pandas as pd
 import pandera.pandas as pa
+
+# import feature_correlation() function from /src folder
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.feature_correlation import feature_correlation
 
 # define expected columns
 FEATURES = [
@@ -156,7 +162,7 @@ def main(clean_data_path, train_data_path):
 
     """Check target distribution and correlations in the training dataset"""
 
-    # Attribution: the following two functions were adapted from the code in DSCI 522 Textbook, with edits debugged with helped from Claude (Sonnet 5.5)
+    # Attribution: the following function and schema was adapted from the code in DSCI 522 Textbook, with edits debugged with helped from Claude (Sonnet 5.5)
     # Function for checking correlation between all features and multiclass target by converting to target to 6 dummy variables
     def max_feature_target_corr(df, target="playlist_genre"):
         num_cols = df.select_dtypes("number").columns.drop(target, errors="ignore")
@@ -165,11 +171,6 @@ def main(clean_data_path, train_data_path):
             {cls: df[num_cols].corrwith(dummies[cls]) for cls in dummies}
         )
         return ovr.abs().max().max()
-
-    # Function for checking correlation between numeric features
-    def max_feature_feature_corr(df):
-        corr = df.select_dtypes("number").corr().abs()
-        return max(corr[c].drop(c).max() for c in corr.columns)
 
     correlation_schema = pa.DataFrameSchema(
         checks=[
@@ -182,7 +183,7 @@ def main(clean_data_path, train_data_path):
             ),
             # check 11: no anomalous correlations between feature variables
             pa.Check(
-                lambda df: max_feature_feature_corr(df) < 0.95,
+                lambda df: not (feature_correlation(df, FEATURES)["abs_correlation"] >= 0.95).any(),
                 error="Two features have a correlation of 0.95 or more.",
                 raise_warning=True,
             ),
