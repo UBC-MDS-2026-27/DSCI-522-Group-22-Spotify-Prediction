@@ -83,3 +83,21 @@
   > Python dependencies are locked in [`uv.lock`](uv.lock) and installed in the Docker environment using `uv sync --locked`.
   >
   > Users do not need to install these dependencies individually on their local machines to run the analysis. Docker will provide the required environment.
+
+- **Peer Reviewer 1: Deduplication Strategy & Potential Label Noise**
+  The reviewer noted that retaining only the first occurrence of each track may assign genre labels arbitrarily when a song appears in playlists of different genres.
+  Added reproducible statistics before deduplication and expanded the Methods and Discussion sections to explain potential label noise. Among 3,166 repeated tracks, 1,687 (53.28%) had multiple playlist genres, representing 5.95% of all unique tracks. The original deduplication strategy and modelling workflow were preserved. ([Peer review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8), [#120](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/120), [PR #127](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/127))
+
+  **Data download and cleaning — Initial version:**
+  > To prepare and clean the dataset, we kept only the columns needed for modelling: each song’s ID, title, artist, playlist genre (our target), and Spotify’s twelve numeric audio features (such as energy and tempo). Duplicate entries could put the same song in both the training and test sets and make a test score look better than it is. To prevent data leakage of this sort, we retain only the first occurrence of each song.
+
+  **Data download and cleaning — Revised version:**
+  > To prepare and clean the dataset, we kept only the columns needed for modelling: each song’s ID, title, artist, playlist genre (our target), and Spotify’s twelve numeric audio features (such as energy and tempo). Duplicate entries could put the same song in both the training and test sets and make a test score look better than it is. To prevent data leakage of this sort, we retain only the first occurrence of each song.
+  >
+  > Of the 28,356 unique tracks in the raw dataset, 3,166 appeared more than once. Among these repeated tracks, 1,687 (53.28%) were associated with more than one playlist genre, representing 5.95% of all unique tracks. For these songs, retaining only the first occurrence means that the retained genre label depends on the original row order. Although this strategy prevents data leakage from duplicate songs, it may introduce ambiguity into the target labels.
+
+  **Discussion — Initial version:**
+  > A key assumption of this analysis is that the provided target genres are an accurate representation of the true genre of the songs used in both training and testing. However, this was ultimately influenced by our initial decision to keep only the first occurrence of songs that were classified to multiple different genres, which itself illustrates the difficulty of defining one specific genre for any given song. Music genres are inherently subjective labels that can be vary across listeners and over time. Because all our data came from a single streaming service (Spotify) and was collected in one specific time range (2020-2021), this model may not generalize well to music genre classification from other time ranges or streaming platforms.
+
+  **Discussion — Revised version:**
+  > A key assumption of this analysis is that the provided target genres are an accurate representation of the true genre of the songs used in both training and testing. However, 5.95% of unique tracks in the raw dataset appeared under multiple playlist genres. Retaining only the first occurrence assigns a single genre based on the original row order, which may introduce potential label noise and contribute to overlapping genre boundaries. This percentage should not be interpreted as a mislabeling rate, since a song may legitimately belong to multiple genres. Music genres are inherently subjective labels that can vary across listeners and over time. Because all our data came from a single streaming service (Spotify) and was collected in one specific time range (2020-2021), this model may not generalize well to music genre classification from other time ranges or streaming platforms.

@@ -66,6 +66,15 @@ We downloaded the Spotify Songs dataset from TidyTuesday [@tidytuesday2020spotif
 
 To prepare and clean the dataset, we kept only the columns needed for modelling: each song’s ID, title, artist, playlist genre (our target), and Spotify’s twelve numeric audio features (such as energy and tempo). Duplicate entries could put the same song in both the training and test sets and make a test score look better than it is. To prevent data leakage of this sort, we retain only the first occurrence of each song.
 
+```{python}
+#| echo: false
+genre_conflicts = pd.read_csv(
+    "../results/tables/genre_conflict_summary.csv"
+).iloc[0]
+```
+
+Of the `{python} format(int(genre_conflicts["unique_tracks"]), ",")` unique tracks in the raw dataset, `{python} format(int(genre_conflicts["duplicate_tracks"]), ",")` appeared more than once. Among these repeated tracks, `{python} format(int(genre_conflicts["conflicting_tracks"]), ",")` (`{python} format(genre_conflicts["percent_of_duplicate_tracks"], ".2f")`%) were associated with more than one playlist genre, representing `{python} format(genre_conflicts["percent_of_unique_tracks"], ".2f")`% of all unique tracks. For these songs, retaining only the first occurrence means that the retained genre label depends on the original row order. Although this strategy prevents data leakage from duplicate songs, it may introduce ambiguity into the target labels.
+
 
 ### Train/test split
 
@@ -218,7 +227,7 @@ In this analysis, we found that it is difficult to accurately predict music genr
 
 Our final k-NN model achieved a final accuracy score of `{python} round(test_accuracy_perc,2)`% on the test dataset. This score was lower than expected, and the optimum number of neighbours (_k_=`{python} top_k`) was unexpectedly high. In this case, a large _k_ likely reflects heavily overlapping genre classes amongst the examined 8 features, leading to averaging over many neighbours to reduce overfitting to individual nearby songs. However, results show that prediction scores varied across genres, potentially indicating more unique audio feature values for genres such as EDM and rap compared to other genres. To improve on this model, future work could include additional features not included in the current analysis, such as song title or artist, and testing of alternative model approaches such as Support Vector Machines (SVM) which have shown success for music genre classification in the field of music information retrieval (MIR) [@ramirez2020machine]. 
 
-A key assumption of this analysis is that the provided target genres are an accurate representation of the true genre of the songs used in both training and testing. However, this was ultimately influenced by our initial decision to keep only the first occurrence of songs that were classified to multiple different genres, which itself illustrates the difficulty of defining one specific genre for any given song. Music genres are inherently subjective labels that can be vary across listeners and over time. Because all our data came from a single streaming service (Spotify) and was collected in one specific time range (2020-2021), this model may not generalize well to music genre classification from other time ranges or streaming platforms. 
+A key assumption of this analysis is that the provided target genres are an accurate representation of the true genre of the songs used in both training and testing. However, `{python} format(genre_conflicts["percent_of_unique_tracks"], ".2f")`% of unique tracks in the raw dataset appeared under multiple playlist genres. Retaining only the first occurrence assigns a single genre based on the original row order, which may introduce potential label noise and contribute to overlapping genre boundaries. This percentage should not be interpreted as a mislabeling rate, since a song may legitimately belong to multiple genres. Music genres are inherently subjective labels that can vary across listeners and over time. Because all our data came from a single streaming service (Spotify) and was collected in one specific time range (2020-2021), this model may not generalize well to music genre classification from other time ranges or streaming platforms.
 
 Overall, music genres can often have intersecting boundaries, and the overlapping audio features revealed in this analysis, makes for a difficult classification task. The findings of this analysis highlight that genre is a dynamic, context-dependent label rather than a fixed characteristic of a given song. Model predicted genres should therefore be treated as suggestions rather than definitive categories, and streaming services should be cautious of relying on models exclusively given how they could affect artist exposure or listener recommendations.
 

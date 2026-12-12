@@ -76,6 +76,31 @@ def main(raw_data, data_to, tables_to, test_size, seed):
     """Clean RAW_DATA, split it, and save the results to DATA_TO and TABLES_TO."""
     spotify_raw = pd.read_csv(raw_data)
 
+    # Quantify potential genre label ambiguity before deduplication.
+    track_counts = spotify_raw.groupby("track_id").size()
+    genre_counts = spotify_raw.groupby("track_id")[TARGET].nunique()
+
+    unique_tracks = len(track_counts)
+    duplicate_tracks = int((track_counts > 1).sum())
+    conflicting_tracks = int((genre_counts > 1).sum())
+
+    genre_conflict_summary = pd.DataFrame(
+        {
+            "total_raw_rows": [len(spotify_raw)],
+            "unique_tracks": [unique_tracks],
+            "duplicate_tracks": [duplicate_tracks],
+            "conflicting_tracks": [conflicting_tracks],
+            "percent_of_duplicate_tracks": [
+                conflicting_tracks / duplicate_tracks * 100
+                if duplicate_tracks else float("nan")
+            ],
+            "percent_of_unique_tracks": [
+                conflicting_tracks / unique_tracks * 100
+                if unique_tracks else float("nan")
+            ],
+        }
+    )
+
     spotify_clean = clean_songs(
         spotify_raw,
         keep_columns=ID_COLUMNS + [TARGET] + FEATURES,
@@ -113,6 +138,9 @@ def main(raw_data, data_to, tables_to, test_size, seed):
     )
     tables_to.mkdir(parents=True, exist_ok=True)
     song_counts.to_csv(tables_to / "song_counts.csv", index=False)
+    genre_conflict_summary.to_csv(
+        tables_to / "genre_conflict_summary.csv", index=False
+    )
 
     click.echo(song_counts.to_string(index=False))
 
