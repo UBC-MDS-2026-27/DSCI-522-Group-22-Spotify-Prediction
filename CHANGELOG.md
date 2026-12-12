@@ -30,3 +30,21 @@
   > The team will aim to complete implementation and open pull requests ahead of the final internal review period, rather than waiting until the official submission deadline. Reviewers should have time to provide feedback, and authors should have time to address requested changes before the work is merged.
   > 
   > The proofreader will also create the required GitHub release for the milestone. The team will confirm that the final submission and release are complete before the official deadline.
+
+**TA, Milestone 1:** Proper, formal citation with individual "reference" tab is needed to formally cite references regardless of data source in the README
+    Added the reference tab to README. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
+
+**TA, Milestone 1:** Add short explanation about dataset (name, how they collected, how many samples are included, etc.). Even for summary, this should be introduced.
+    Added the reference tab to README. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
+
+## Fixes from Peer review (Milestone 4)
+**Peer review (reviewer: @berrypop-web):** Report presentation: code is visible and numbers are typed by hand.
+    Updated and polished report to hide all in-line code chunks and write result values in line as code to keep them live in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
+
+**Peer review (reviewer: @tnymayaro):** A few consistency fixes:
+- The model's name switches between k-NN and KNN as well as between "neighbours" and "neighbors". Pick one of each.
+  Updated report to consistently refer to 'k-NN' (replacing all use of 'KNN') in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
+- "latin" is lowercase in the Summary and Introduction but capitalized everywhere else.
+  Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#PR](LINK))
+- The Introduction says streaming platforms hold "tens of millions" of songs, but the Apple source you cite is titled "Celebrating 100 million songs".
+  We chose to keep this as "tens of millions" to keep general as this line is a general comment on all streaming platforms, including Spotify.
