@@ -29,7 +29,7 @@ nsongs_after_cleaning = song_counts.loc[song_counts['Data set'] == 'Cleaned (one
 
 ## Summary
 
-In this report we ask whether a k-nearest neighbours (k-NN) classification model can use descriptive audio features such as energy, key, mode, and speechiness, amongst others, to accurately predict a genre of the song from one of the following six music genre categories: EDM, latin, pop, R&B, rap and rock. To address this research question, we use a Spotify song dataset [@tidytuesday2020spotify] collected from the Spotify Web API using the spotifyr package [@thompson2024spotifyr], containing `{python} nsongs_after_cleaning` total unique songs, each with twelve numeric audio descriptive features. Our tuned k-NN model achieved a test accuracy of `{python} round(test_accuracy_perc,2)`%, indicating that the selected audio features alone are only moderately effective at separating the six genres. Performance was limited by substantial overlap in feature distributions across genres and by the inherently subjective nature of target genre classification labels. Including additional features and testing of alternative models may improve genre prediction.
+In this report we ask whether a k-nearest neighbours (k-NN) classification model can use descriptive audio features such as energy, key, mode, and speechiness, amongst others, to accurately predict a genre of the song from one of the following six music genre categories: EDM, Latin, pop, R&B, rap and rock. To address this research question, we use a Spotify song dataset [@tidytuesday2020spotify] collected from the Spotify Web API using the spotifyr package [@thompson2024spotifyr], containing `{python} nsongs_after_cleaning` total unique songs, each with twelve numeric audio descriptive features. Our tuned k-NN model achieved a test accuracy of `{python} round(test_accuracy_perc,2)`%, indicating that the selected audio features alone are only moderately effective at separating the six genres. Performance was limited by substantial overlap in feature distributions across genres and by the inherently subjective nature of target genre classification labels. Including additional features and testing of alternative models may improve genre prediction.
 
 ## Introduction
 
@@ -52,7 +52,7 @@ In our study, we use Spotify song data [@tidytuesday2020spotify] collected from 
 11. tempo (estimated tempo of the song in beats per minute, bpm); and 
 12. duration (duration of the song in milliseconds, ms). 
 
-The target we aim to predict is a candidate playlist genre for the song, one of EDM, latin, pop, R&B, rap and rock, determined from existing user-created and Spotify playlists that contain these songs.
+The target we aim to predict is a candidate playlist genre for the song, one of EDM, Latin, pop, R&B, rap and rock, determined from existing user-created and Spotify playlists that contain these songs.
 
 ## Methods
 
