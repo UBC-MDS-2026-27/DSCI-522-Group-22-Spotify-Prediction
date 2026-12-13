@@ -4,6 +4,7 @@ Reads the processed training and test datasets, ranks audio features using
 Mutual Information, compares feature subsets with cross-validation, tunes k,
 and saves the final model and evaluation outputs.
 """
+
 import os
 import sys
 
@@ -136,6 +137,7 @@ def run_cross_validation(
         .reset_index(drop=True)
     )
 
+
 @click.command()
 @click.option(
     "--train-input",
@@ -260,11 +262,7 @@ def main(train_input, test_input, output, seed):
         figures_dir / "knn_fine_cv_heatmap.png",
     )
 
-    dummy_results = run_dummy_baseline(
-    X_train,
-    y_train,
-    X_test,
-    y_test)
+    dummy_results = run_dummy_baseline(X_train, y_train, X_test, y_test)
 
     dummy_test_accuracy = dummy_results["test_accuracy"]
 
@@ -353,7 +351,7 @@ def main(train_input, test_input, output, seed):
                 "std_cv_accuracy": best_result["std_cv_accuracy"],
                 "test_accuracy": test_accuracy,
                 "seed": seed,
-                "baseline_test_accuracy": dummy_results["test_accuracy"]
+                "baseline_test_accuracy": dummy_results["test_accuracy"],
             }
         ]
     )
@@ -390,7 +388,10 @@ def main(train_input, test_input, output, seed):
     click.echo(f"Test accuracy: {test_accuracy:.4f}")
     click.echo(f"Saved outputs to: {output}")
     click.echo(f"Dummy baseline accuracy: {dummy_test_accuracy:.4f}")
-    click.echo(f"Improvement over baseline: "f"{(test_accuracy - dummy_test_accuracy) * 100:.2f} percentage points")
+    click.echo(
+        f"Improvement over baseline: "
+        f"{(test_accuracy - dummy_test_accuracy) * 100:.2f} percentage points"
+    )
 
 
 if __name__ == "__main__":

@@ -91,12 +91,18 @@ def main(raw_data, data_to, tables_to, test_size, seed):
             "duplicate_tracks": [duplicate_tracks],
             "conflicting_tracks": [conflicting_tracks],
             "percent_of_duplicate_tracks": [
-                conflicting_tracks / duplicate_tracks * 100
-                if duplicate_tracks else float("nan")
+                (
+                    conflicting_tracks / duplicate_tracks * 100
+                    if duplicate_tracks
+                    else float("nan")
+                )
             ],
             "percent_of_unique_tracks": [
-                conflicting_tracks / unique_tracks * 100
-                if unique_tracks else float("nan")
+                (
+                    conflicting_tracks / unique_tracks * 100
+                    if unique_tracks
+                    else float("nan")
+                )
             ],
         }
     )
@@ -138,9 +144,7 @@ def main(raw_data, data_to, tables_to, test_size, seed):
     )
     tables_to.mkdir(parents=True, exist_ok=True)
     song_counts.to_csv(tables_to / "song_counts.csv", index=False)
-    genre_conflict_summary.to_csv(
-        tables_to / "genre_conflict_summary.csv", index=False
-    )
+    genre_conflict_summary.to_csv(tables_to / "genre_conflict_summary.csv", index=False)
 
     click.echo(song_counts.to_string(index=False))
 
