@@ -28,9 +28,26 @@
   > At the beginning of each milestone, the team will work backwards from the official submission deadline to set internal deadlines for completing individual tasks, opening pull requests, reviewing and merging contributions, and preparing the final submission. Internal deadlines should leave sufficient time for integration, resolving merge conflicts or technical issues, incorporating review feedback, and completing a final quality check. These dates and the person responsible for each deliverable will be recorded in the relevant GitHub issues.
   >
   > The team will aim to complete implementation and open pull requests ahead of the final internal review period, rather than waiting until the official submission deadline. Reviewers should have time to provide feedback, and authors should have time to address requested changes before the work is merged.
-  >
+  > 
   > The proofreader will also create the required GitHub release for the milestone. The team will confirm that the final submission and release are complete before the official deadline.
 
+**TA, Milestone 1:** Proper, formal citation with individual "reference" tab is needed to formally cite references regardless of data source in the README
+  Added the reference tab to README. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
+
+**TA, Milestone 1:** Add short explanation about dataset (name, how they collected, how many samples are included, etc.). Even for summary, this should be introduced.
+  Updated report summary to include dataset details including name, reference, how data was collected (with spotifyr package, with reference) and number of unique examples (songs) in the cleaned dataset. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
+
+**Peer review (reviewer: @berrypop-web):** Comment: Report presentation: code is visible and numbers are typed by hand.
+  **Updated Version**: Updated and polished report to hide all in-line code chunks and write result values in line as code to keep them live in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
+
+**Peer review (reviewer: @tnymayaro):** A few consistency fixes:
+- Comment:The model's name switches between k-NN and KNN as well as between "neighbours" and "neighbors". Pick one of each.
+  **Revised Version**: Updated report to consistently refer to 'k-NN' (replacing all use of 'KNN') in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
+- Comment: "latin" is lowercase in the Summary and Introduction but capitalized everywhere else.
+  **Revised Version**: Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#128](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/128))
+- Comment: The Introduction says streaming platforms hold "tens of millions" of songs, but the Apple source you cite is titled "Celebrating 100 million songs".
+  Response: We chose to keep this as "tens of millions" to keep general as this line is a general comment on all streaming platforms.
+ 
 - **Peer Reviewer (berrypop-web): Model Evaluation – Baseline Comparison**  
   The reviewer noted that the reported 50.56% test accuracy lacked a baseline for comparison, making it difficult to assess the model's performance. They suggested adding a `DummyClassifier(strategy="most_frequent")` to provide a reference point.  
   Added a Dummy Classifier baseline, achieving 19.04% test accuracy, and generated a comparison table against the final k-NN model. Updated the Methods section to explain the baseline and highlight the 31.52 percentage-point improvement, providing clearer context for interpreting model performance. ([Peer Review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8#issuecomment-7544489024), [#124](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/124))
