@@ -194,6 +194,24 @@ The fine-tuning results identified the Top 8 feature subset with _k_ = `{python}
 
 Using the selected Top 8 feature subset and (_k_ = `{python} top_k`), we fitted the final k-NN model on the full training set and evaluated it on the held-out test set. The model achieved a test accuracy of **`{python} round(test_accuracy_perc,2)`%**, correctly classifying approximately half of the songs. This indicates that the selected audio features provide some predictive information about playlist genre, but are not sufficient to reliably distinguish between all genres.
 
+```{python}
+baseline = pd.read_csv("../results/tables/baseline_comparison.csv")
+dummy_accuracy_perc = 100 * baseline.loc[baseline["model"] == "Dummy Classifier", "test_accuracy"].item()
+improvement = test_accuracy_perc - dummy_accuracy_perc
+```
+
+To put this accuracy in context, we compared it with a baseline model that always predicts the most frequent genre in the training set (a dummy classifier). The baseline achieved a test accuracy of `{python} round(dummy_accuracy_perc, 2)`%, so the k-NN model is `{python} round(improvement, 2)` percentage points more accurate (@tbl-baseline). Although the k-NN model only classifies about half of the songs correctly, it performs much better than guessing the most common genre.
+
+```{python}
+#| label: tbl-baseline
+#| tbl-cap: Test accuracy of the final k-NN model compared with a baseline that always predicts the most frequent genre.
+baseline_table = baseline.rename(columns={"model": "Model", "test_accuracy": "Test accuracy (%)"})
+baseline_table["Test accuracy (%)"] = (100 * baseline_table["Test accuracy (%)"]).round(2)
+baseline_table = baseline_table.set_index("Model")
+baseline_table.index.name = None
+display(baseline_table)
+```
+
 ## Results
 
 To further examine model performance, we evaluated its predictions across individual genres using precision, recall, and F1-score. This allows us to identify which genres were more accurately classified and which were more challenging for the model to distinguish.
