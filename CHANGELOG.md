@@ -32,22 +32,36 @@
   > The proofreader will also create the required GitHub release for the milestone. The team will confirm that the final submission and release are complete before the official deadline.
 
 **TA, Milestone 1:** Proper, formal citation with individual "reference" tab is needed to formally cite references regardless of data source in the README
-    Added the reference tab to README. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
+  Added the reference tab to README. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
 
 **TA, Milestone 1:** Add short explanation about dataset (name, how they collected, how many samples are included, etc.). Even for summary, this should be introduced.
-    Updated report summary to include dataset details including name, reference, how data was collected (with spotifyr package, with reference) and number of unique examples (songs) in the cleaned dataset. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
+  Updated report summary to include dataset details including name, reference, how data was collected (with spotifyr package, with reference) and number of unique examples (songs) in the cleaned dataset. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
 
 **Peer review (reviewer: @berrypop-web):** Comment: Report presentation: code is visible and numbers are typed by hand.
   **Updated Version**: Updated and polished report to hide all in-line code chunks and write result values in line as code to keep them live in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
 
 **Peer review (reviewer: @tnymayaro):** A few consistency fixes:
 - Comment:The model's name switches between k-NN and KNN as well as between "neighbours" and "neighbors". Pick one of each.
-  **Updated Version**: Updated report to consistently refer to 'k-NN' (replacing all use of 'KNN') in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
+  **Revised Version**: Updated report to consistently refer to 'k-NN' (replacing all use of 'KNN') in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
 - Comment: "latin" is lowercase in the Summary and Introduction but capitalized everywhere else.
-  **Updated Version**: Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#128](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/128))
+  **Revised Version**: Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#128](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/128))
 - Comment: The Introduction says streaming platforms hold "tens of millions" of songs, but the Apple source you cite is titled "Celebrating 100 million songs".
   Response: We chose to keep this as "tens of millions" to keep general as this line is a general comment on all streaming platforms.
  
+- **Peer Reviewer (berrypop-web): Model Evaluation – Baseline Comparison**  
+  The reviewer noted that the reported 50.56% test accuracy lacked a baseline for comparison, making it difficult to assess the model's performance. They suggested adding a `DummyClassifier(strategy="most_frequent")` to provide a reference point.  
+  Added a Dummy Classifier baseline, achieving 19.04% test accuracy, and generated a comparison table against the final k-NN model. Updated the Methods section to explain the baseline and highlight the 31.52 percentage-point improvement, providing clearer context for interpreting model performance. ([Peer Review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8#issuecomment-7544489024), [#124](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/124))
+
+  **Initial version:**
+  > No baseline model was included. The Methods section reported the k-NN test accuracy (50.56%) without a reference model for comparison.
+
+  **Revised version:**
+  > - Added a Dummy Classifier using the most_frequent strategy as a baseline model.
+  > 
+  > - Added a comparison table showing the test accuracy of the Dummy Classifier (19.04%) and final k-NN model (50.56%).
+  > 
+  > - Updated the Methods section to explain the baseline, report the 31.52 percentage-point improvement, and provide context for evaluating model performance.
+
 - **Peer Reviewer 1 (waiwai9943): Reproducibility & Dependencies**
   The reviewer suggested explicitly listing the individual Python packages used in the analysis, even though the project is containerized.
   Added a table of all 13 direct Python dependencies and the pytest development dependency, including their versions and purposes. Clarified that the dependencies are locked in `uv.lock` and installed in the Docker environment. ([Peer review](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/8), [#119](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/119), [PR #122](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/122))
