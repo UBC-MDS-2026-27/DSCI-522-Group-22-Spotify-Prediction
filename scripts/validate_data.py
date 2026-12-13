@@ -14,6 +14,7 @@ Attribution: This script is adapted from Timbers et al. Breast Cancer Predictor
 (https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/blob/2.0.0/scripts/validate_split_data.py)
 and DSCI 522 Textbook on pandera package (https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html)
 """
+
 import os
 import sys
 
@@ -183,7 +184,9 @@ def main(clean_data_path, train_data_path):
             ),
             # check 11: no anomalous correlations between feature variables
             pa.Check(
-                lambda df: not (feature_correlation(df, FEATURES)["abs_correlation"] >= 0.95).any(),
+                lambda df: not (
+                    feature_correlation(df, FEATURES)["abs_correlation"] >= 0.95
+                ).any(),
                 error="Two features have a correlation of 0.95 or more.",
                 raise_warning=True,
             ),

@@ -1,4 +1,4 @@
-""" Calculate correlation between all feature pairs 
+"""Calculate correlation between all feature pairs 
 
 Function takes a dataframe and a list of the names of all the features being used and 
 calculates the absolute value of the Pearson correlation between all possible feature pairs.
@@ -48,7 +48,9 @@ ________
     4     b      d     0.413803
     5     c      d     0.437854
 """
+
 import pandas as pd
+
 
 def feature_correlation(df, feature_names):
     # data checks/raise errors where fails
@@ -63,8 +65,7 @@ def feature_correlation(df, feature_names):
         raise ValueError(f"Columns not found in DataFrame: {missing}")
 
     non_numeric = [
-        name for name in feature_names
-        if not pd.api.types.is_numeric_dtype(df[name])
+        name for name in feature_names if not pd.api.types.is_numeric_dtype(df[name])
     ]
     if non_numeric:
         raise TypeError(f"Columns must be numeric: {non_numeric}")
@@ -75,11 +76,7 @@ def feature_correlation(df, feature_names):
 
     # build return dataframe containing feature pairs and abs correlation calculated
     pairs_corr = pd.DataFrame(
-        [
-            (a, b, corr.loc[a, b])
-            for i, a in enumerate(cols)
-            for b in cols[i + 1:]
-        ],
+        [(a, b, corr.loc[a, b]) for i, a in enumerate(cols) for b in cols[i + 1 :]],
         columns=["feature_1", "feature_2", "abs_correlation"],
     )
 
