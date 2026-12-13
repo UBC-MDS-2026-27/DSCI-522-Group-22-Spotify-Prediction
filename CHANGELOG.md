@@ -37,6 +37,9 @@
 **TA, Milestone 1:** Add short explanation about dataset (name, how they collected, how many samples are included, etc.). Even for summary, this should be introduced.
   Updated report summary to include dataset details including name, reference, how data was collected (with spotifyr package, with reference) and number of unique examples (songs) in the cleaned dataset. ([#123](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/123))
 
+**TA, Milestone 1:** More details on the parts of the project where AI was used should be added to the AI use statement.
+  Added the tools we used and examples of what we used them for to the "Use of generative AI" section of the README. ([#115](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/115))
+
 **Peer review (reviewer: @berrypop-web):** Comment: Report presentation: code is visible and numbers are typed by hand.
   **Updated Version**: Updated and polished report to hide all in-line code chunks and write result values in line as code to keep them live in `analysis/spotify-genre-prediction.qmd`. ([#107](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/107))
 
@@ -47,6 +50,9 @@
   **Revised Version**: Updated report to consistently capitalize Latin in `analysis/spotify-genre-prediction.qmd`. ([#128](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/pull/128))
 - Comment: The Introduction says streaming platforms hold "tens of millions" of songs, but the Apple source you cite is titled "Celebrating 100 million songs".
   Response: We chose to keep this as "tens of millions" to keep general as this line is a general comment on all streaming platforms.
+
+**Peer review (reviewer: @tnymayaro):** Comment: The Discussion says the data was collected in 2020–2021, but the dataset was published through TidyTuesday in January 2020, so it must have been collected before then.
+  **Revised Version**: Updated the Discussion in `analysis/spotify-genre-prediction.qmd` to say the data was collected at a single point in time and published through TidyTuesday in January 2020. ([#129](https://github.com/UBC-MDS-2026-27/DSCI-522-Group-22-Spotify-Prediction/issues/129))
  
 - **Peer Reviewer (berrypop-web): Model Evaluation – Baseline Comparison**  
   The reviewer noted that the reported 50.56% test accuracy lacked a baseline for comparison, making it difficult to assess the model's performance. They suggested adding a `DummyClassifier(strategy="most_frequent")` to provide a reference point.  
